@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTrip — Register</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <a href="../index.html">🌍 MoodTrip</a>
+        </div>
+        <button class="hamburger" aria-label="Meniu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Acasă</a></li>
+            <li><a href="tours.html">Excursii</a></li>
+            <li><a href="about.html">Despre noi</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="active">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Register form -->
+    <section class="auth-section">
+        <div class="auth-form">
+            <h1>Creează cont</h1>
+            <p>Înregistrează-te pentru a putea rezerva excursii.</p>
+
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Nume complet</label>
+                    <input type="text" id="name" name="name" placeholder="Ion Popescu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="ion@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Parolă</label>
+                    <input type="password" id="password" name="password" placeholder="Minim 6 caractere" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirmă parola</label>
+                    <input type="password" id="confirm-password" name="confirm_password" placeholder="Repetă parola" required>
+                </div>
+
+                <button type="submit" class="btn">Creează cont</button>
+            </form>
+
+            <p class="auth-switch">Ai deja cont? <a href="login.html">Autentifică-te</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
+        <ul class="footer-links">
+            <li><a href="about.html">Despre noi</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tours.html">Excursii</a></li>
+        </ul>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

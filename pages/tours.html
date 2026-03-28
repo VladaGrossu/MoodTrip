@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTrip — Excursii</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <a href="../index.html">🌍 MoodTrip</a>
+        </div>
+        <button class="hamburger" aria-label="Meniu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Acasă</a></li>
+            <li><a href="tours.html" class="active">Excursii</a></li>
+            <li><a href="about.html">Despre noi</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Search -->
+    <section class="search-section">
+        <h1>Toate excursiile</h1>
+        <input type="text" id="search-tours" placeholder="Caută o excursie...">
+    </section>
+
+    <!-- Lista excursii -->
+    <section class="tours-list">
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://picsum.photos/seed/wine/400/250" alt="Tur vinării">
+                <h3>Tur al vinăriilor</h3>
+                <p>Cricova, Mileștii Mici, Purcari — degustări și povești.</p>
+                <p class="price">€ 89 / persoană</p>
+                <span class="duration">🕐 2 zile</span>
+                <a href="tour-details.html?id=1" class="btn">Detalii</a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/seed/monastery/400/250" alt="Mănăstiri">
+                <h3>Circuit mănăstiri</h3>
+                <p>Orheiul Vechi, Saharna, Tipova — istorie și spiritualitate.</p>
+                <p class="price">€ 65 / persoană</p>
+                <span class="duration">🕐 1 zi</span>
+                <a href="tour-details.html?id=2" class="btn">Detalii</a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/seed/nature/400/250" alt="Natură">
+                <h3>Aventură în natură</h3>
+                <p>Drumeții prin Codrii Moldovei, camping, activități outdoor.</p>
+                <p class="price">€ 55 / persoană</p>
+                <span class="duration">🕐 3 zile</span>
+                <a href="tour-details.html?id=3" class="btn">Detalii</a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/seed/chisinau/400/250" alt="Chișinău">
+                <h3>Chișinău City Tour</h3>
+                <p>Parcul Catedralei, MALLDOVA, Casa Guvernului, Piața Centrală.</p>
+                <p class="price">€ 35 / persoană</p>
+                <span class="duration">🕐 4 ore</span>
+                <a href="tour-details.html?id=4" class="btn">Detalii</a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/seed/gagauzia/400/250" alt="Gagauzia">
+                <h3>Descoperă Găgăuzia</h3>
+                <p>Comrat, vinăria Kazayak, tradiții turcice, gastronomie locală.</p>
+                <p class="price">€ 72 / persoană</p>
+                <span class="duration">🕐 2 zile</span>
+                <a href="tour-details.html?id=5" class="btn">Detalii</a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/seed/soroca/400/250" alt="Soroca">
+                <h3>Soroca — Cetatea și Dunărea</h3>
+                <p>Cetatea Soroca, Lumânarea Recunoștinței, Nistrul maiestuos.</p>
+                <p class="price">€ 48 / persoană</p>
+                <span class="duration">🕐 1 zi</span>
+                <a href="tour-details.html?id=6" class="btn">Detalii</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
+        <ul class="footer-links">
+            <li><a href="about.html">Despre noi</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tours.html">Excursii</a></li>
+        </ul>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
