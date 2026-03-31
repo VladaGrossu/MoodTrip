@@ -797,6 +797,27 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacit
     line-height: 1.65;
 }
 
+/* Feature cards on light background (about page) */
+.about-section .feature-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.about-section .feature-card:hover {
+    background: var(--white);
+    border-color: rgba(255, 107, 107, 0.3);
+    box-shadow: var(--shadow-md);
+}
+
+.about-section .feature-card h3 {
+    color: var(--text-dark);
+}
+
+.about-section .feature-card p {
+    color: var(--gray-600);
+}
+
 /* =============================================
    DESTINATION HIGHLIGHT (split)
    ============================================= */
