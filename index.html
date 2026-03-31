@@ -3,76 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip — Acasă</title>
+    <title>MoodTrip — Discover Your Next Adventure</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- Navbar -->
-    <nav>
+    <nav id="navbar">
         <div class="logo">
-            <a href="index.html">🌍 MoodTrip</a>
+            <a href="index.html">
+                <span class="logo-icon">◈</span>
+                MoodTrip
+            </a>
         </div>
-        <button class="hamburger" aria-label="Meniu">☰</button>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
+            <span></span><span></span><span></span>
+        </label>
         <ul class="nav-links">
             <li><a href="index.html" class="active">Acasă</a></li>
             <li><a href="pages/tours.html">Excursii</a></li>
             <li><a href="pages/about.html">Despre noi</a></li>
             <li><a href="pages/contact.html">Contact</a></li>
-            <li><a href="pages/login.html">Login</a></li>
-            <li><a href="pages/register.html">Register</a></li>
+            <li><a href="pages/login.html" class="nav-login">Login</a></li>
+            <li><a href="pages/register.html" class="btn btn-nav">Înregistrare</a></li>
         </ul>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-        <h1>Descoperă frumusețea lumii</h1>
-        <p>Excursii unice pe toate continentele. Plaje tropicale, orașe istorice, aventuri și cultură.</p>
-        <a href="pages/tours.html" class="btn">Vezi excursiile</a>
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-badge">✦ Experiențe de Neuitat</span>
+            <h1>Descoperă <em>frumusețea</em><br>lumii cu MoodTrip</h1>
+            <p>Excursii premium pe toate continentele. Plaje tropicale, orașe istorice, aventuri și cultură pură.</p>
+            <div class="hero-cta">
+                <a href="pages/tours.html" class="btn btn-primary">Explorează Excursii</a>
+                <a href="pages/about.html" class="btn btn-ghost">Află mai mult</a>
+            </div>
+        </div>
+
+        <div class="hero-glass-card">
+            <div class="glass-search">
+                <div class="search-field">
+                    <label>Destinație</label>
+                    <input type="text" placeholder="Paris, Bali, Tokyo...">
+                </div>
+                <div class="search-field">
+                    <label>Data plecării</label>
+                    <input type="date">
+                </div>
+                <div class="search-field">
+                    <label>Călători</label>
+                    <select>
+                        <option>1 persoană</option>
+                        <option>2 persoane</option>
+                        <option>3+ persoane</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary search-btn">Caută</button>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
     </section>
 
-    <!-- Excursii populare -->
+    <!-- Stats Strip -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-num">12K+</span>
+                <span class="stat-label">Clienți Fericiți</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-num">85+</span>
+                <span class="stat-label">Destinații</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-num">9.8</span>
+                <span class="stat-label">Rating Mediu</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-num">7+</span>
+                <span class="stat-label">Ani Experiență</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tours -->
     <section class="popular-tours">
-        <h2>Excursii populare</h2>
+        <div class="section-header">
+            <span class="section-badge">Alegerile noastre</span>
+            <h2>Excursii Populare</h2>
+            <p>Cele mai apreciate destinații de clienții noștri</p>
+        </div>
+
         <div class="cards">
 
             <div class="card">
-                <img src="https://picsum.photos/seed/paris/400/250" alt="Paris">
-                <h3>Paris — Orașul Luminilor</h3>
-                <p>Turnul Eiffel, Louvre, Montmartre — romantism și artă în capitala Franței.</p>
-                <p class="price">€ 450 / persoană</p>
-                <a href="pages/tour-details.html?id=1" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
+                    <span class="card-badge">⭐ 4.9</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">📍 Franța</span>
+                        <span class="card-duration">7 zile</span>
+                    </div>
+                    <h3>Paris — Orașul Luminilor</h3>
+                    <p>Turnul Eiffel, Louvre, Montmartre — romantism și artă în capitala Franței.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">€ 450</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="pages/tour-details.html?id=1" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/bali/400/250" alt="Bali">
-                <h3>Bali — Insula Zeilor</h3>
-                <p>Temple sacre, orezării în terase, plaje cu apus spectaculos.</p>
-                <p class="price">€ 780 / persoană</p>
-                <a href="pages/tour-details.html?id=2" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
+                    <span class="card-badge">⭐ 5.0</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">📍 Indonezia</span>
+                        <span class="card-duration">10 zile</span>
+                    </div>
+                    <h3>Bali — Insula Zeilor</h3>
+                    <p>Temple sacre, orezării în terase, plaje cu apus spectaculos.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">€ 780</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="pages/tour-details.html?id=2" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/tokyo/400/250" alt="Tokyo">
-                <h3>Tokyo — Tradție și viitor</h3>
-                <p>Shibuya, temple antice, sushi autentic și tehnologie de ultimă oră.</p>
-                <p class="price">€ 920 / persoană</p>
-                <a href="pages/tour-details.html?id=3" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo">
+                    <span class="card-badge">⭐ 4.8</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">📍 Japonia</span>
+                        <span class="card-duration">12 zile</span>
+                    </div>
+                    <h3>Tokyo — Tradiție și Viitor</h3>
+                    <p>Shibuya, temple antice, sushi autentic și tehnologie de ultimă oră.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">€ 920</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="pages/tour-details.html?id=3" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
+        </div>
+
+        <div class="section-cta">
+            <a href="pages/tours.html" class="btn btn-outline">Vezi toate excursiile →</a>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features-section">
+        <div class="features-bg"></div>
+        <div class="features-content">
+            <div class="section-header light">
+                <span class="section-badge">De ce MoodTrip?</span>
+                <h2>Călătorii cu suflet</h2>
+                <p>Oferim mai mult decât o simplă excursie — o experiență completă</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✦</div>
+                    <h3>Experți Locali</h3>
+                    <p>Ghizi certificați cu cunoaștere profundă a fiecărei destinații.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Prețuri Transparente</h3>
+                    <p>Fără taxe ascunse. Știi exact ce plătești dinainte.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⟁</div>
+                    <h3>Flexibilitate Maximă</h3>
+                    <p>Itinerare personalizate după preferințele tale.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">◎</div>
+                    <h3>Suport 24/7</h3>
+                    <p>Echipa noastră este mereu disponibilă pentru tine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Highlight -->
+    <section class="highlight-section">
+        <div class="highlight-img">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="Alpii Elvețieni">
+        </div>
+        <div class="highlight-text">
+            <span class="section-badge">Destinația lunii</span>
+            <h2>Alpii Elvețieni</h2>
+            <p>Peisaje de vis, aer pur de munte și sate fermecătoare. Descoperiți Elveția acum cu un pachet exclusiv MoodTrip.</p>
+            <ul class="highlight-list">
+                <li>✓ Cazare de lux 5 stele</li>
+                <li>✓ Transfer privat inclus</li>
+                <li>✓ Ghid personal dedicat</li>
+                <li>✓ Asigurare de călătorie</li>
+            </ul>
+            <a href="pages/tours.html" class="btn btn-primary">Rezervă acum</a>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>Inspirație în inbox-ul tău</h2>
+            <p>Abonează-te și primești oferte exclusive, ghiduri de călătorie și inspirație săptămânală.</p>
+            <form class="newsletter-form" onsubmit="return false;">
+                <input type="email" placeholder="adresa@email.com" aria-label="Adresă email">
+                <button type="submit" class="btn btn-primary">Abonare</button>
+            </form>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-        <ul class="footer-links">
-            <li><a href="pages/about.html">Despre noi</a></li>
-            <li><a href="pages/contact.html">Contact</a></li>
-            <li><a href="pages/tours.html">Excursii</a></li>
-        </ul>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <span class="logo-icon">◈</span> MoodTrip
+                </a>
+                <p>Agenție de turism premium. Creăm amintiri de neuitat pentru toată viața.</p>
+            </div>
+            <div class="footer-links-group">
+                <h4>Destinații</h4>
+                <ul>
+                    <li><a href="pages/tours.html">Europa</a></li>
+                    <li><a href="pages/tours.html">Asia</a></li>
+                    <li><a href="pages/tours.html">America</a></li>
+                    <li><a href="pages/tours.html">Africa</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Companie</h4>
+                <ul>
+                    <li><a href="pages/about.html">Despre noi</a></li>
+                    <li><a href="pages/contact.html">Contact</a></li>
+                    <li><a href="pages/tours.html">Excursii</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Cont</h4>
+                <ul>
+                    <li><a href="pages/login.html">Login</a></li>
+                    <li><a href="pages/register.html">Înregistrare</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Twitter">TW</a>
+            </div>
+        </div>
     </footer>
 
-    <script src="js/script.js"></script>
 </body>
 </html>

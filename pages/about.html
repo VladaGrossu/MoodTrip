@@ -3,77 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip — Despre noi</title>
+    <title>MoodTrip &mdash; Despre noi</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="inner-page">
 
-    <!-- Navbar -->
     <nav>
         <div class="logo">
-            <a href="../index.html">🌍 MoodTrip</a>
+            <a href="../index.html"><span class="logo-icon">&#9672;</span> MoodTrip</a>
         </div>
-        <button class="hamburger" aria-label="Meniu">☰</button>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
+            <span></span><span></span><span></span>
+        </label>
         <ul class="nav-links">
-            <li><a href="../index.html">Acasă</a></li>
+            <li><a href="../index.html">Acasa</a></li>
             <li><a href="tours.html">Excursii</a></li>
             <li><a href="about.html" class="active">Despre noi</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html" class="nav-login">Login</a></li>
+            <li><a href="register.html" class="btn btn-nav">Inregistrare</a></li>
         </ul>
     </nav>
 
-    <!-- About section -->
-    <section class="about-section">
-        <h1>Despre MoodTrip</h1>
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="page-hero-content">
+            <span class="section-badge">Cine suntem</span>
+            <h1>Despre MoodTrip</h1>
+            <p>Pasionati de calatorii, dedicati experientelor autentice</p>
+        </div>
+    </section>
 
+    <section class="about-section">
         <div class="about-content">
             <div class="about-text">
-                <p>
-                    <strong>MoodTrip</strong> este o agenție de turism fondată în 2020 cu misiunea 
-                    de a face lumea accesibilă tuturor. Organizăm excursii pe toate continentele — 
-                    de la plajele tropicale din Bali, la templele din Tokyo, safari în Kenya 
-                    și orașele istorice ale Europei.
-                </p>
-                <p>
-                    Echipa noastră de ghizi internaționali organizează excursii personalizate pentru grupuri mici, 
-                    cupluri și familii. Fiecare tur este gândit să ofere o experiență autentică — nu doar 
-                    vizite turistice, ci povești, degustări, tradiții și amintiri de neuitat.
-                </p>
+                <h2>Povestea noastra</h2>
+                <p><strong>MoodTrip</strong> este o agentie de turism fondata in 2020 cu misiunea de a face lumea accesibila tuturor. Organizam excursii pe toate continentele &mdash; de la plajele tropicale din Bali, la templele din Tokyo, safari in Kenya si orasele istorice ale Europei.</p>
+                <p>Echipa noastra de ghizi internationali organizeaza excursii personalizate pentru grupuri mici, cupluri si familii. Fiecare tur este gandit sa ofere o experienta autentica &mdash; nu doar vizite turistice, ci povesti, degustari, traditii si amintiri de neuitat.</p>
+                <p>Credem ca fiecare calatorie trebuie sa fie perfecta. De aceea, lucram cu cei mai buni parteneri locali, selectam hoteluri cu grija si oferim servicii premium la preturi accesibile.</p>
             </div>
-
             <div class="about-stats">
                 <div class="stat">
-                    <span class="stat-number">500+</span>
-                    <span class="stat-label">Turiști mulțumiți</span>
+                    <span class="stat-number">12K+</span>
+                    <span class="stat-label">Turisti multumiti</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number">25+</span>
-                    <span class="stat-label">Excursii organizate</span>
+                    <span class="stat-number">85+</span>
+                    <span class="stat-label">Destinatii</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number">50+</span>
-                    <span class="stat-label">Țări acoperite</span>
+                    <span class="stat-number">9.8</span>
+                    <span class="stat-label">Rating mediu</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">7+</span>
+                    <span class="stat-label">Ani experienta</span>
                 </div>
             </div>
         </div>
 
         <div class="about-team">
-            <h2>Echipa noastră</h2>
+            <h2>Echipa noastra</h2>
             <div class="team-cards">
                 <div class="team-card">
-                    <img src="https://picsum.photos/seed/person1/200/200" alt="Ion Popescu">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80" alt="Ion Popescu">
                     <h3>Ion Popescu</h3>
-                    <p>Fondator & Ghid principal</p>
+                    <p>Fondator &amp; Ghid principal</p>
                 </div>
                 <div class="team-card">
-                    <img src="https://picsum.photos/seed/person2/200/200" alt="Maria Lungu">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80" alt="Maria Lungu">
                     <h3>Maria Lungu</h3>
                     <p>Manager excursii</p>
                 </div>
                 <div class="team-card">
-                    <img src="https://picsum.photos/seed/person3/200/200" alt="Andrei Rusu">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&q=80" alt="Andrei Rusu">
                     <h3>Andrei Rusu</h3>
                     <p>Ghid turistic</p>
                 </div>
@@ -81,16 +86,46 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-        <ul class="footer-links">
-            <li><a href="about.html">Despre noi</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="tours.html">Excursii</a></li>
-        </ul>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo"><span class="logo-icon">&#9672;</span> MoodTrip</a>
+                <p>Agentie de turism premium. Cream amintiri de neuitat pentru toata viata.</p>
+            </div>
+            <div class="footer-links-group">
+                <h4>Destinatii</h4>
+                <ul>
+                    <li><a href="tours.html">Europa</a></li>
+                    <li><a href="tours.html">Asia</a></li>
+                    <li><a href="tours.html">America</a></li>
+                    <li><a href="tours.html">Africa</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Companie</h4>
+                <ul>
+                    <li><a href="about.html">Despre noi</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="tours.html">Excursii</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Cont</h4>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Inregistrare</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Twitter">TW</a>
+            </div>
+        </div>
     </footer>
 
-    <script src="../js/script.js"></script>
 </body>
 </html>

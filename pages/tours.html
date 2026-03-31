@@ -3,104 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip — Excursii</title>
+    <title>MoodTrip &mdash; Excursii</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="inner-page">
 
-    <!-- Navbar -->
     <nav>
         <div class="logo">
-            <a href="../index.html">🌍 MoodTrip</a>
+            <a href="../index.html">
+                <span class="logo-icon">&#9672;</span>
+                MoodTrip
+            </a>
         </div>
-        <button class="hamburger" aria-label="Meniu">☰</button>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
+            <span></span><span></span><span></span>
+        </label>
         <ul class="nav-links">
-            <li><a href="../index.html">Acasă</a></li>
+            <li><a href="../index.html">Acasa</a></li>
             <li><a href="tours.html" class="active">Excursii</a></li>
             <li><a href="about.html">Despre noi</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html" class="nav-login">Login</a></li>
+            <li><a href="register.html" class="btn btn-nav">Inregistrare</a></li>
         </ul>
     </nav>
 
-    <!-- Search -->
-    <section class="search-section">
-        <h1>Toate excursiile</h1>
-        <input type="text" id="search-tours" placeholder="Caută o excursie...">
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="page-hero-content">
+            <span class="section-badge">Descopera lumea</span>
+            <h1>Toate Excursiile</h1>
+            <p>Colectia noastra de destinatii premium</p>
+        </div>
     </section>
 
-    <!-- Lista excursii -->
+    <section class="search-section">
+        <input type="text" id="search-tours" placeholder="Cauta o destinatie...">
+    </section>
+
     <section class="tours-list">
         <div class="cards">
 
             <div class="card">
-                <img src="https://picsum.photos/seed/wine/400/250" alt="Tur vinării">
-                <h3>Tur al vinăriilor</h3>
-                <p>Cricova, Mileștii Mici, Purcari — degustări și povești.</p>
-                <p class="price">€ 89 / persoană</p>
-                <span class="duration">🕐 2 zile</span>
-                <a href="tour-details.html?id=1" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1474014552823-cdbe9694b2e2?w=600&q=80" alt="Tur vinarii">
+                    <span class="card-badge">&#9733; 4.8</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">&#128205; Moldova</span>
+                        <span class="card-duration">2 zile</span>
+                    </div>
+                    <h3>Tur al Vinariilors</h3>
+                    <p>Cricova, Milestii Mici, Purcari &mdash; degustari si povesti cu vin premium.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">&euro; 89</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="tour-details.html?id=1" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/monastery/400/250" alt="Mănăstiri">
-                <h3>Circuit mănăstiri</h3>
-                <p>Orheiul Vechi, Saharna, Tipova — istorie și spiritualitate.</p>
-                <p class="price">€ 65 / persoană</p>
-                <span class="duration">🕐 1 zi</span>
-                <a href="tour-details.html?id=2" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Manastiri">
+                    <span class="card-badge">&#9733; 4.9</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">&#128205; Moldova</span>
+                        <span class="card-duration">1 zi</span>
+                    </div>
+                    <h3>Circuit Manastiri</h3>
+                    <p>Orheiul Vechi, Saharna, Tipova &mdash; istorie si spiritualitate autentica.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">&euro; 65</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="tour-details.html?id=2" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/nature/400/250" alt="Natură">
-                <h3>Aventură în natură</h3>
-                <p>Drumeții prin Codrii Moldovei, camping, activități outdoor.</p>
-                <p class="price">€ 55 / persoană</p>
-                <span class="duration">🕐 3 zile</span>
-                <a href="tour-details.html?id=3" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80" alt="Natura">
+                    <span class="card-badge">&#9733; 4.7</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">&#128205; Moldova</span>
+                        <span class="card-duration">3 zile</span>
+                    </div>
+                    <h3>Aventura in Natura</h3>
+                    <p>Drumetii prin Codrii Moldovei, camping, activitati outdoor premium.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">&euro; 55</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="tour-details.html?id=3" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/chisinau/400/250" alt="Chișinău">
-                <h3>Chișinău City Tour</h3>
-                <p>Parcul Catedralei, MALLDOVA, Casa Guvernului, Piața Centrală.</p>
-                <p class="price">€ 35 / persoană</p>
-                <span class="duration">🕐 4 ore</span>
-                <a href="tour-details.html?id=4" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Chisinau">
+                    <span class="card-badge">&#9733; 4.6</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">&#128205; Chisinau</span>
+                        <span class="card-duration">4 ore</span>
+                    </div>
+                    <h3>Chisinau City Tour</h3>
+                    <p>Parcul Catedralei, Casa Guvernului, Piata Centrala &mdash; city walk premium.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">&euro; 35</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="tour-details.html?id=4" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/gagauzia/400/250" alt="Gagauzia">
-                <h3>Descoperă Găgăuzia</h3>
-                <p>Comrat, vinăria Kazayak, tradiții turcice, gastronomie locală.</p>
-                <p class="price">€ 72 / persoană</p>
-                <span class="duration">🕐 2 zile</span>
-                <a href="tour-details.html?id=5" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Gagauzia">
+                    <span class="card-badge">&#9733; 4.5</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">&#128205; Gagauzia</span>
+                        <span class="card-duration">2 zile</span>
+                    </div>
+                    <h3>Descopera Gagauzia</h3>
+                    <p>Comrat, vinaria Kazayak, traditii turcice, gastronomie locala unica.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">&euro; 72</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="tour-details.html?id=5" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <img src="https://picsum.photos/seed/soroca/400/250" alt="Soroca">
-                <h3>Soroca — Cetatea și Dunărea</h3>
-                <p>Cetatea Soroca, Lumânarea Recunoștinței, Nistrul maiestuos.</p>
-                <p class="price">€ 48 / persoană</p>
-                <span class="duration">🕐 1 zi</span>
-                <a href="tour-details.html?id=6" class="btn">Detalii</a>
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80" alt="Soroca">
+                    <span class="card-badge">&#9733; 4.8</span>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-location">&#128205; Soroca</span>
+                        <span class="card-duration">1 zi</span>
+                    </div>
+                    <h3>Soroca &mdash; Cetatea si Nistrul</h3>
+                    <p>Cetatea Soroca, Lumanarea Recunostintei, Nistrul maiestuos.</p>
+                    <div class="card-footer">
+                        <div class="card-price">
+                            <span class="price-from">de la</span>
+                            <span class="price-amount">&euro; 48</span>
+                            <span class="price-per">/ pers.</span>
+                        </div>
+                        <a href="tour-details.html?id=6" class="btn btn-card">Detalii</a>
+                    </div>
+                </div>
             </div>
 
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-        <ul class="footer-links">
-            <li><a href="about.html">Despre noi</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="tours.html">Excursii</a></li>
-        </ul>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo"><span class="logo-icon">&#9672;</span> MoodTrip</a>
+                <p>Agentie de turism premium. Cream amintiri de neuitat pentru toata viata.</p>
+            </div>
+            <div class="footer-links-group">
+                <h4>Destinatii</h4>
+                <ul>
+                    <li><a href="tours.html">Europa</a></li>
+                    <li><a href="tours.html">Asia</a></li>
+                    <li><a href="tours.html">America</a></li>
+                    <li><a href="tours.html">Africa</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Companie</h4>
+                <ul>
+                    <li><a href="about.html">Despre noi</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="tours.html">Excursii</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Cont</h4>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Inregistrare</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Twitter">TW</a>
+            </div>
+        </div>
     </footer>
 
-    <script src="../js/script.js"></script>
 </body>
 </html>
