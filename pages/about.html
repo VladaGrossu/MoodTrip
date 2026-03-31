@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="inner-page">
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
 
     <nav>
         <div class="logo">
@@ -39,48 +42,80 @@
     <section class="about-section">
         <div class="about-content">
             <div class="about-text">
+                <span class="section-badge">Cine suntem</span>
                 <h2>Povestea noastra</h2>
                 <p><strong>MoodTrip</strong> este o agentie de turism fondata in 2020 cu misiunea de a face lumea accesibila tuturor. Organizam excursii pe toate continentele &mdash; de la plajele tropicale din Bali, la templele din Tokyo, safari in Kenya si orasele istorice ale Europei.</p>
                 <p>Echipa noastra de ghizi internationali organizeaza excursii personalizate pentru grupuri mici, cupluri si familii. Fiecare tur este gandit sa ofere o experienta autentica &mdash; nu doar vizite turistice, ci povesti, degustari, traditii si amintiri de neuitat.</p>
                 <p>Credem ca fiecare calatorie trebuie sa fie perfecta. De aceea, lucram cu cei mai buni parteneri locali, selectam hoteluri cu grija si oferim servicii premium la preturi accesibile.</p>
+                <a href="tours.html" class="btn btn-primary" style="margin-top:1.5rem;display:inline-flex;">Descopera excursiile noastre</a>
             </div>
             <div class="about-stats">
                 <div class="stat">
-                    <span class="stat-number">12K+</span>
+                    <span class="stat-number" data-target="12000">0</span>
                     <span class="stat-label">Turisti multumiti</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number">85+</span>
+                    <span class="stat-number" data-target="85">0</span>
                     <span class="stat-label">Destinatii</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number">9.8</span>
+                    <span class="stat-number" data-target="98" data-suffix="/10">0</span>
                     <span class="stat-label">Rating mediu</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number">7+</span>
+                    <span class="stat-number" data-target="7">0</span>
                     <span class="stat-label">Ani experienta</span>
                 </div>
             </div>
         </div>
 
+        <!-- VALUES -->
+        <div class="about-values" style="margin:3rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+            <div class="feature-card reveal">
+                <div class="feature-icon">&#10003;</div>
+                <h3>Autenticitate</h3>
+                <p>Experiente reale, nu turistice. Descoperim culturi, oameni si povesti locale.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">&#128274;</div>
+                <h3>Siguranta</h3>
+                <p>Parteneri locali verificati, asigurare inclusa si suport 24/7 in timpul excursiei.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">&#9733;</div>
+                <h3>Calitate premium</h3>
+                <p>Hoteluri selectate cu grija, ghizi certificati si servicii de top la preturi corecte.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">&#9920;</div>
+                <h3>Sustenabilitate</h3>
+                <p>Turism responsabil: sprijinim comunitatile locale si minimizam impactul ecologic.</p>
+            </div>
+        </div>
+
         <div class="about-team">
+            <span class="section-badge">Oamenii nostri</span>
             <h2>Echipa noastra</h2>
             <div class="team-cards">
-                <div class="team-card">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80" alt="Ion Popescu">
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&q=80" alt="Ion Popescu">
                     <h3>Ion Popescu</h3>
                     <p>Fondator &amp; Ghid principal</p>
                 </div>
-                <div class="team-card">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80" alt="Maria Lungu">
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&q=80" alt="Maria Lungu">
                     <h3>Maria Lungu</h3>
-                    <p>Manager excursii</p>
+                    <p>Manager ture si logistica</p>
                 </div>
-                <div class="team-card">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&q=80" alt="Andrei Rusu">
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&q=80" alt="Andrei Rusu">
                     <h3>Andrei Rusu</h3>
-                    <p>Ghid turistic</p>
+                    <p>Ghid turistic Europa</p>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&q=80" alt="Elena Ciobanu">
+                    <h3>Elena Ciobanu</h3>
+                    <p>Specialist Asia &amp; Orient</p>
                 </div>
             </div>
         </div>
@@ -127,6 +162,7 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>

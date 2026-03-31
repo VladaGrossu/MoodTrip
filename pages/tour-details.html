@@ -1,105 +1,46 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip &mdash; Paris, Orasul Luminilor</title>
+    <title>MoodTrip — Detalii Excursie</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="inner-page">
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
 
     <nav>
         <div class="logo">
-            <a href="../index.html"><span class="logo-icon">&#9672;</span> MoodTrip</a>
+            <a href="../index.html"><span class="logo-icon">◈</span> MoodTrip</a>
         </div>
         <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
         <label for="menu-toggle" class="hamburger" aria-label="Meniu">
             <span></span><span></span><span></span>
         </label>
         <ul class="nav-links">
-            <li><a href="../index.html">Acasa</a></li>
+            <li><a href="../index.html">Acasă</a></li>
             <li><a href="tours.html" class="active">Excursii</a></li>
             <li><a href="about.html">Despre noi</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="login.html" class="nav-login">Login</a></li>
-            <li><a href="register.html" class="btn btn-nav">Inregistrare</a></li>
+            <li><a href="register.html" class="btn btn-nav">Înregistrare</a></li>
         </ul>
     </nav>
 
-    <section class="tour-hero">
-        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80" alt="Paris">
+    <!-- Hero filled by JS -->
+    <section class="tour-hero" id="tour-hero">
+        <img id="tour-hero-img" src="" alt="">
         <div class="tour-hero-overlay"></div>
-        <div class="tour-hero-content">
-            <h1>Paris &mdash; Orasul Luminilor</h1>
-            <div class="tour-hero-meta">
-                <span>&#128205; Paris, Franta</span>
-                <span>&#128336; 4 zile</span>
-                <span>&#128101; Max. 15 persoane</span>
-                <span>&#9733; 4.9 / 5</span>
-            </div>
-        </div>
+        <div class="tour-hero-content" id="tour-hero-content"></div>
     </section>
 
     <section class="tour-detail">
         <div class="tour-detail-grid">
-            <div class="tour-main">
-                <div class="tour-content-block">
-                    <h2>Descriere</h2>
-                    <p>Descopera farmecul Parisului in 4 zile pline de cultura, arta si romantism. Viziteaza Turnul Eiffel, plimba-te pe Champs-Elysees, exploreaza Muzeul Louvre si savureaza un croissant pe malul Senei.</p>
-                    <p>Seara, Montmartre te asteapta cu atmosfera boemica si vedere panoramica asupra orasului. Pachetul include zbor, transfer aeroport, cazare in hotel 4*, tur ghidat si bilete la principalele atractii.</p>
-                </div>
-                <div class="tour-content-block">
-                    <h2>Ce include</h2>
-                    <ul>
-                        <li>Zbor dus-intors</li>
-                        <li>Transfer aeroport &ndash; hotel</li>
-                        <li>3 nopti cazare hotel 4*</li>
-                        <li>Mic dejun zilnic</li>
-                        <li>Tur ghidat Paris</li>
-                        <li>Bilet Louvre + Turnul Eiffel</li>
-                        <li>Asigurare de calatorie</li>
-                    </ul>
-                </div>
-                <div class="tour-content-block">
-                    <h2>Itinerar</h2>
-                    <p><strong>Ziua 1:</strong> Sosire Paris, transfer hotel, plimbare seara pe Champs-Elysees.</p>
-                    <p><strong>Ziua 2:</strong> Turnul Eiffel, croaziera pe Sena, Muzeul Louvre.</p>
-                    <p><strong>Ziua 3:</strong> Montmartre, Sacre-Coeur, Versailles (optional).</p>
-                    <p><strong>Ziua 4:</strong> Shopping Arc de Triomphe, transfer aeroport, zbor retur.</p>
-                </div>
-            </div>
-
+            <div class="tour-main" id="tour-main"></div>
             <div>
-                <div class="tour-booking-card">
-                    <h3>Rezerva excursia</h3>
-                    <div class="booking-price">
-                        <div class="card-price">
-                            <span class="price-from">de la</span>
-                            <span class="price-amount">&euro; 450</span>
-                            <span class="price-per">/ persoana</span>
-                        </div>
-                    </div>
-                    <div class="booking-info">
-                        <div class="booking-info-item">
-                            <span>Durata</span>
-                            <span>4 zile</span>
-                        </div>
-                        <div class="booking-info-item">
-                            <span>Grup</span>
-                            <span>Max. 15 pers.</span>
-                        </div>
-                        <div class="booking-info-item">
-                            <span>Locatie</span>
-                            <span>Paris, Franta</span>
-                        </div>
-                        <div class="booking-info-item">
-                            <span>Rating</span>
-                            <span>&#9733; 4.9 / 5</span>
-                        </div>
-                    </div>
-                    <a href="login.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Rezerva acum</a>
-                    <p style="text-align:center;font-size:0.82rem;color:var(--gray-400);margin-top:1rem;">Trebuie sa fii autentificat pentru a rezerva.</p>
-                </div>
+                <div class="tour-booking-card" id="tour-booking-card"></div>
             </div>
         </div>
     </section>
@@ -107,16 +48,16 @@
     <footer>
         <div class="footer-top">
             <div class="footer-brand">
-                <a href="../index.html" class="footer-logo"><span class="logo-icon">&#9672;</span> MoodTrip</a>
-                <p>Agentie de turism premium. Cream amintiri de neuitat pentru toata viata.</p>
+                <a href="../index.html" class="footer-logo"><span class="logo-icon">◈</span> MoodTrip</a>
+                <p>Agenție de turism premium. Creăm amintiri de neuitat pentru toată viața.</p>
             </div>
             <div class="footer-links-group">
-                <h4>Destinatii</h4>
+                <h4>Destinații</h4>
                 <ul>
                     <li><a href="tours.html">Europa</a></li>
                     <li><a href="tours.html">Asia</a></li>
-                    <li><a href="tours.html">America</a></li>
-                    <li><a href="tours.html">Africa</a></li>
+                    <li><a href="tours.html">Moldova</a></li>
+                    <li><a href="tours.html">Aventură</a></li>
                 </ul>
             </div>
             <div class="footer-links-group">
@@ -131,7 +72,7 @@
                 <h4>Cont</h4>
                 <ul>
                     <li><a href="login.html">Login</a></li>
-                    <li><a href="register.html">Inregistrare</a></li>
+                    <li><a href="register.html">Înregistrare</a></li>
                 </ul>
             </div>
         </div>
@@ -145,6 +86,8 @@
         </div>
     </footer>
 
+    <script src="../js/tours-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>

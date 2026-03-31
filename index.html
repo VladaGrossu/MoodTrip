@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Page Loader -->
+    <div id="page-loader">
+        <div class="loader-brand">
+            <span><span style="color:var(--coral)">◈</span> MoodTrip</span>
+            <div class="loader-dot-row">
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Navbar -->
     <nav id="navbar">
@@ -46,25 +61,25 @@
         </div>
 
         <div class="hero-glass-card">
-            <div class="glass-search">
+            <form class="glass-search" id="hero-search-form">
                 <div class="search-field">
                     <label>Destinație</label>
-                    <input type="text" placeholder="Paris, Bali, Tokyo...">
+                    <input type="text" id="hero-dest" placeholder="Paris, Bali, Tokyo..." autocomplete="off">
                 </div>
                 <div class="search-field">
                     <label>Data plecării</label>
-                    <input type="date">
+                    <input type="date" id="hero-date">
                 </div>
                 <div class="search-field">
                     <label>Călători</label>
-                    <select>
-                        <option>1 persoană</option>
-                        <option>2 persoane</option>
-                        <option>3+ persoane</option>
+                    <select id="hero-travelers">
+                        <option value="1">1 persoană</option>
+                        <option value="2">2 persoane</option>
+                        <option value="3">3+ persoane</option>
                     </select>
                 </div>
-                <button class="btn btn-primary search-btn">Caută</button>
-            </div>
+                <button type="submit" class="btn btn-primary search-btn">Caută</button>
+            </form>
         </div>
 
         <div class="hero-scroll-indicator">
@@ -112,6 +127,7 @@
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
                     <span class="card-badge">⭐ 4.9</span>
+                    <button class="wishlist-btn" aria-label="Salvează" data-id="1">♡</button>
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
@@ -136,6 +152,7 @@
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
                     <span class="card-badge">⭐ 5.0</span>
+                    <button class="wishlist-btn" aria-label="Salvează" data-id="2">♡</button>
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
@@ -160,6 +177,7 @@
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo">
                     <span class="card-badge">⭐ 4.8</span>
+                    <button class="wishlist-btn" aria-label="Salvează" data-id="3">♡</button>
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
@@ -240,6 +258,59 @@
         </div>
     </section>
 
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-header" style="margin-bottom:3rem;">
+            <span class="section-badge">Ce spun clienții</span>
+            <h2>Povești reale de călătorie</h2>
+            <p>Mii de oameni au ales MoodTrip. Iată ce spun ei.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-text">MoodTrip a transformat vacanța noastră de cuplu în ceva de neuitat. Totul a fost perfect organizat, de la transfer până la ghidul local din Paris.</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&q=80" alt="Ana M.">
+                    <div class="testimonial-author-info">
+                        <strong>Ana M.</strong>
+                        <span>Paris, 2025</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-text">Turul vinariilor din Moldova a depășit orice așteptare. Cricova, Mileștii Mici — am descoperit o lume complet nouă la un preț incredible.</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Vlad T.">
+                    <div class="testimonial-author-info">
+                        <strong>Vlad T.</strong>
+                        <span>Tur Vinării, 2025</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-text">Am ales Bali cu familia și nu am regretat nicio secundă. Ghidul a fost extraordinar, hotelul — de vis, iar prețul — cel mai bun găsit.</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&q=80" alt="Maria C.">
+                    <div class="testimonial-author-info">
+                        <strong>Maria C.</strong>
+                        <span>Bali, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Newsletter -->
     <section class="newsletter-section">
         <div class="newsletter-content">
@@ -296,6 +367,7 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

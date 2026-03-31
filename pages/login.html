@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="inner-page">
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
 
     <nav>
         <div class="logo">
@@ -41,17 +44,24 @@
             <div class="auth-form">
                 <h1>Bun venit!</h1>
                 <p>Intra in contul tau pentru a rezerva excursii.</p>
-                <form action="#" method="POST">
+                <form id="login-form" action="#" method="POST" novalidate>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="ion@email.com" required>
+                        <input type="email" id="email" name="email" placeholder="ion@email.com" required autocomplete="email">
                     </div>
                     <div class="form-group">
                         <label for="password">Parola</label>
-                        <input type="password" id="password" name="password" placeholder="Parola ta" required>
+                        <input type="password" id="password" name="password" placeholder="Parola ta" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" aria-label="Arata parola" data-target="password">&#128065;</button>
                     </div>
-                    <button type="submit" class="btn btn-primary">Intra in cont</button>
+                    <p style="text-align:right;margin:-0.5rem 0 1rem;font-size:0.85rem;"><a href="#" style="color:var(--coral);">Ai uitat parola?</a></p>
+                    <button type="submit" class="btn btn-primary">Intra in cont &#8594;</button>
                 </form>
+                <div class="divider-text">sau continua cu</div>
+                <div style="display:flex;gap:0.8rem;">
+                    <button type="button" class="btn btn-outline" style="flex:1;gap:0.5rem;justify-content:center;">&#127760; Google</button>
+                    <button type="button" class="btn btn-outline" style="flex:1;gap:0.5rem;justify-content:center;">f Facebook</button>
+                </div>
                 <p class="auth-switch">Nu ai cont? <a href="register.html">Creeaza unul aici</a></p>
             </div>
         </div>
@@ -68,6 +78,7 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>
