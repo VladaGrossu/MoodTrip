@@ -1,49 +1,9 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip — Discover Your Next Adventure</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <!-- Custom Cursor -->
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-
-    <!-- Page Loader -->
-    <div id="page-loader">
-        <div class="loader-brand">
-            <span><span style="color:var(--coral)">◈</span> MoodTrip</span>
-            <div class="loader-dot-row">
-                <div class="loader-dot"></div>
-                <div class="loader-dot"></div>
-                <div class="loader-dot"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navbar -->
-    <nav id="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <span class="logo-icon">◈</span>
-                MoodTrip
-            </a>
-        </div>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
-        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
-            <span></span><span></span><span></span>
-        </label>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Acasă</a></li>
-            <li><a href="pages/tours.html">Excursii</a></li>
-            <li><a href="pages/about.html">Despre noi</a></li>
-            <li><a href="pages/contact.html">Contact</a></li>
-            <li><a href="pages/login.html" class="nav-login">Login</a></li>
-            <li><a href="pages/register.html" class="btn btn-nav">Înregistrare</a></li>
-        </ul>
-    </nav>
+<?php
+$pageTitle   = '';
+$currentPage = 'home';
+$bodyClass   = '';
+include 'includes/header.php';
+?>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -55,8 +15,8 @@
             <h1>Descoperă <em>frumusețea</em><br>lumii cu MoodTrip</h1>
             <p>Excursii premium pe toate continentele. Plaje tropicale, orașe istorice, aventuri și cultură pură.</p>
             <div class="hero-cta">
-                <a href="pages/tours.html" class="btn btn-primary">Explorează Excursii</a>
-                <a href="pages/about.html" class="btn btn-ghost">Află mai mult</a>
+                <a href="tours.php" class="btn btn-primary">Explorează Excursii</a>
+                <a href="about.php" class="btn btn-ghost">Află mai mult</a>
             </div>
         </div>
 
@@ -143,7 +103,7 @@
                             <span class="price-amount">€ 450</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="pages/tour-details.html?id=1" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=1" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -168,7 +128,7 @@
                             <span class="price-amount">€ 780</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="pages/tour-details.html?id=2" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=2" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -193,7 +153,7 @@
                             <span class="price-amount">€ 920</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="pages/tour-details.html?id=3" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=3" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -201,7 +161,7 @@
         </div>
 
         <div class="section-cta">
-            <a href="pages/tours.html" class="btn btn-outline">Vezi toate excursiile →</a>
+            <a href="tours.php" class="btn btn-outline">Vezi toate excursiile →</a>
         </div>
     </section>
 
@@ -254,7 +214,7 @@
                 <li>✓ Ghid personal dedicat</li>
                 <li>✓ Asigurare de călătorie</li>
             </ul>
-            <a href="pages/tours.html" class="btn btn-primary">Rezervă acum</a>
+            <a href="tours.php" class="btn btn-primary">Rezervă acum</a>
         </div>
     </section>
 
@@ -323,51 +283,4 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="index.html" class="footer-logo">
-                    <span class="logo-icon">◈</span> MoodTrip
-                </a>
-                <p>Agenție de turism premium. Creăm amintiri de neuitat pentru toată viața.</p>
-            </div>
-            <div class="footer-links-group">
-                <h4>Destinații</h4>
-                <ul>
-                    <li><a href="pages/tours.html">Europa</a></li>
-                    <li><a href="pages/tours.html">Asia</a></li>
-                    <li><a href="pages/tours.html">America</a></li>
-                    <li><a href="pages/tours.html">Africa</a></li>
-                </ul>
-            </div>
-            <div class="footer-links-group">
-                <h4>Companie</h4>
-                <ul>
-                    <li><a href="pages/about.html">Despre noi</a></li>
-                    <li><a href="pages/contact.html">Contact</a></li>
-                    <li><a href="pages/tours.html">Excursii</a></li>
-                </ul>
-            </div>
-            <div class="footer-links-group">
-                <h4>Cont</h4>
-                <ul>
-                    <li><a href="pages/login.html">Login</a></li>
-                    <li><a href="pages/register.html">Înregistrare</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-            <div class="footer-social">
-                <a href="#" aria-label="Instagram">IG</a>
-                <a href="#" aria-label="Facebook">FB</a>
-                <a href="#" aria-label="Twitter">TW</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
-    <script src="js/script.js"></script>
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

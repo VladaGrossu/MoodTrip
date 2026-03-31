@@ -1,36 +1,8 @@
-﻿<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip &mdash; Excursii</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body class="inner-page">
-    <!-- Custom Cursor -->
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-
-    <nav>
-        <div class="logo">
-            <a href="../index.html">
-                <span class="logo-icon">&#9672;</span>
-                MoodTrip
-            </a>
-        </div>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
-        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
-            <span></span><span></span><span></span>
-        </label>
-        <ul class="nav-links">
-            <li><a href="../index.html">Acasa</a></li>
-            <li><a href="tours.html" class="active">Excursii</a></li>
-            <li><a href="about.html">Despre noi</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html" class="nav-login">Login</a></li>
-            <li><a href="register.html" class="btn btn-nav">Inregistrare</a></li>
-        </ul>
-    </nav>
+<?php
+$pageTitle   = 'Excursii';
+$currentPage = 'tours';
+include 'includes/header.php';
+?>
 
     <section class="page-hero">
         <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1600&q=80');"></div>
@@ -84,7 +56,7 @@
                             <span class="price-amount">€ 89</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=10" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=10" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -109,7 +81,7 @@
                             <span class="price-amount">€ 65</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=11" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=11" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -134,7 +106,7 @@
                             <span class="price-amount">€ 55</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=12" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=12" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -159,7 +131,7 @@
                             <span class="price-amount">€ 35</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=13" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=13" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -184,7 +156,7 @@
                             <span class="price-amount">€ 72</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=14" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=14" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -209,7 +181,7 @@
                             <span class="price-amount">€ 48</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=15" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=15" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -234,7 +206,7 @@
                             <span class="price-amount">€ 450</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=1" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=1" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -259,7 +231,7 @@
                             <span class="price-amount">€ 890</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=20" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=20" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -284,7 +256,7 @@
                             <span class="price-amount">€ 780</span>
                             <span class="price-per">/ pers.</span>
                         </div>
-                        <a href="tour-details.html?id=2" class="btn btn-card">Detalii</a>
+                        <a href="tour-details.php?id=2" class="btn btn-card">Detalii</a>
                     </div>
                 </div>
             </div>
@@ -293,48 +265,4 @@
         <p class="no-results" id="no-results-msg" style="display:none;">Nicio excursie găsită pentru căutarea ta. Încearcă alți termeni.</p>
     </section>
 
-    <footer>
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="../index.html" class="footer-logo"><span class="logo-icon">&#9672;</span> MoodTrip</a>
-                <p>Agentie de turism premium. Cream amintiri de neuitat pentru toata viata.</p>
-            </div>
-            <div class="footer-links-group">
-                <h4>Destinatii</h4>
-                <ul>
-                    <li><a href="tours.html">Europa</a></li>
-                    <li><a href="tours.html">Asia</a></li>
-                    <li><a href="tours.html">America</a></li>
-                    <li><a href="tours.html">Africa</a></li>
-                </ul>
-            </div>
-            <div class="footer-links-group">
-                <h4>Companie</h4>
-                <ul>
-                    <li><a href="about.html">Despre noi</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="tours.html">Excursii</a></li>
-                </ul>
-            </div>
-            <div class="footer-links-group">
-                <h4>Cont</h4>
-                <ul>
-                    <li><a href="login.html">Login</a></li>
-                    <li><a href="register.html">Inregistrare</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-            <div class="footer-social">
-                <a href="#" aria-label="Instagram">IG</a>
-                <a href="#" aria-label="Facebook">FB</a>
-                <a href="#" aria-label="Twitter">TW</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
-    <script src="../js/script.js"></script>
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

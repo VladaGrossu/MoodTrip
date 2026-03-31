@@ -1,33 +1,8 @@
-﻿<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip &mdash; Despre noi</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body class="inner-page">
-    <!-- Custom Cursor -->
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-
-    <nav>
-        <div class="logo">
-            <a href="../index.html"><span class="logo-icon">&#9672;</span> MoodTrip</a>
-        </div>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
-        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
-            <span></span><span></span><span></span>
-        </label>
-        <ul class="nav-links">
-            <li><a href="../index.html">Acasa</a></li>
-            <li><a href="tours.html">Excursii</a></li>
-            <li><a href="about.html" class="active">Despre noi</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html" class="nav-login">Login</a></li>
-            <li><a href="register.html" class="btn btn-nav">Inregistrare</a></li>
-        </ul>
-    </nav>
+<?php
+$pageTitle   = 'Despre noi';
+$currentPage = 'about';
+include 'includes/header.php';
+?>
 
     <section class="page-hero">
         <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80');"></div>
@@ -47,7 +22,7 @@
                 <p><strong>MoodTrip</strong> este o agentie de turism fondata in 2020 cu misiunea de a face lumea accesibila tuturor. Organizam excursii pe toate continentele &mdash; de la plajele tropicale din Bali, la templele din Tokyo, safari in Kenya si orasele istorice ale Europei.</p>
                 <p>Echipa noastra de ghizi internationali organizeaza excursii personalizate pentru grupuri mici, cupluri si familii. Fiecare tur este gandit sa ofere o experienta autentica &mdash; nu doar vizite turistice, ci povesti, degustari, traditii si amintiri de neuitat.</p>
                 <p>Credem ca fiecare calatorie trebuie sa fie perfecta. De aceea, lucram cu cei mai buni parteneri locali, selectam hoteluri cu grija si oferim servicii premium la preturi accesibile.</p>
-                <a href="tours.html" class="btn btn-primary" style="margin-top:1.5rem;display:inline-flex;">Descopera excursiile noastre</a>
+                <a href="tours.php" class="btn btn-primary" style="margin-top:1.5rem;display:inline-flex;">Descopera excursiile noastre</a>
             </div>
             <div class="about-stats">
                 <div class="stat">
@@ -121,48 +96,4 @@
         </div>
     </section>
 
-    <footer>
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="../index.html" class="footer-logo"><span class="logo-icon">&#9672;</span> MoodTrip</a>
-                <p>Agentie de turism premium. Cream amintiri de neuitat pentru toata viata.</p>
-            </div>
-            <div class="footer-links-group">
-                <h4>Destinatii</h4>
-                <ul>
-                    <li><a href="tours.html">Europa</a></li>
-                    <li><a href="tours.html">Asia</a></li>
-                    <li><a href="tours.html">America</a></li>
-                    <li><a href="tours.html">Africa</a></li>
-                </ul>
-            </div>
-            <div class="footer-links-group">
-                <h4>Companie</h4>
-                <ul>
-                    <li><a href="about.html">Despre noi</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="tours.html">Excursii</a></li>
-                </ul>
-            </div>
-            <div class="footer-links-group">
-                <h4>Cont</h4>
-                <ul>
-                    <li><a href="login.html">Login</a></li>
-                    <li><a href="register.html">Inregistrare</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-            <div class="footer-social">
-                <a href="#" aria-label="Instagram">IG</a>
-                <a href="#" aria-label="Facebook">FB</a>
-                <a href="#" aria-label="Twitter">TW</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
-    <script src="../js/script.js"></script>
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

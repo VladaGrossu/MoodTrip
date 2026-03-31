@@ -167,21 +167,9 @@ nav {
     transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
 }
 
-/* Inner pages need padding-top for fixed nav */
-.inner-page { padding-top: 0; }
-
-/* Offset content that doesn't have a page-hero */
-.inner-page .search-section,
-.inner-page .auth-section,
-.inner-page .auth-split {
-    padding-top: 72px;
-}
-
-/* Page hero already covers the nav area */
-.inner-page .page-hero,
-.inner-page .tour-hero {
-    padding-top: 0;
-}
+/* All pages use transparent navbar overlay — no padding-top needed
+   for sections that have their own dark hero backgrounds.
+   Auth pages go full-viewport so the nav floats on top. */
 
 /* Homepage navbar over light sections — dark text + subtle bg */
 #navbar.nav-dark {
@@ -1759,9 +1747,9 @@ footer:has(.footer-bottom:only-child) {
     background: var(--midnight);
 }
 
-/* auth-split accounts for sticky nav */
+/* auth-split — full viewport, nav floats on top */
 .auth-split {
-    min-height: calc(100vh - 72px);
+    min-height: 100vh;
 }
 
 /* =============================================

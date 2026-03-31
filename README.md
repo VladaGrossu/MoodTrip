@@ -16,7 +16,7 @@ Proiect site de turism realizat pas cu pas.
 - **Contact** — formular de contact
 - **Login / Register** — formulare cu validare
 
-## Pas 3 — JavaScript (branch curent)
+## Pas 3 — JavaScript
 
 Ce s-a adăugat:
 - Hamburger menu pe mobil
@@ -31,3 +31,12 @@ Ce s-a adăugat:
 - Lightbox pentru galeria foto
 - Animații scroll cu Motion.dev (hero parallax, fade-in secțiuni, stagger carduri)
 - Date excursii separate în `js/tours-data.js`
+
+## Pas 4 — PHP: conversie + header/footer comun (branch curent)
+
+Ce s-a adăugat:
+- Toate fișierele `.html` redenumite în `.php`
+- `includes/header.php` — head + navbar comun pentru toate paginile
+- `includes/footer.php` — footer + scripts comun pentru toate paginile
+- Fiecare pagină folosește `<?php include 'includes/header.php'; ?>` și `<?php include 'includes/footer.php'; ?>`
+- Proiectul rulează acum pe XAMPP (localhost)

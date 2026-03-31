@@ -49,33 +49,24 @@
     const navbar = document.querySelector('nav');
     if (!navbar) return;
 
-    const isHomepage = navbar.id === 'navbar';
+    // All pages: transparent navbar, detect section behind and swap text color
+    const onScroll = () => {
+        const navMid = navbar.getBoundingClientRect().bottom / 2;
+        let overDark = false;
 
-    if (isHomepage) {
-        // Homepage: transparent navbar, detect section behind and swap text color
-        const onScroll = () => {
-            const navMid = navbar.getBoundingClientRect().bottom / 2;
-            let overDark = false;
+        // Check dark sections (hero, page-hero, tour-hero, features, newsletter, footer)
+        document.querySelectorAll('.hero, .page-hero, .tour-hero, .features-section, .newsletter-section, footer').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= navMid && rect.bottom >= navMid) {
+                overDark = true;
+            }
+        });
 
-            // Check dark sections
-            document.querySelectorAll('.hero, .features-section, .newsletter-section, footer').forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top <= navMid && rect.bottom >= navMid) {
-                    overDark = true;
-                }
-            });
+        navbar.classList.toggle('nav-dark', !overDark);
+    };
 
-            navbar.classList.toggle('nav-dark', !overDark);
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    } else {
-        // Inner pages: solid dark bg, add scrolled class
-        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 })();
 
 /* ─────────────────────────────────────────────
@@ -87,7 +78,7 @@
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const dest = document.getElementById('hero-dest')?.value.trim() || '';
-        const url = 'pages/tours.html' + (dest ? '?q=' + encodeURIComponent(dest) : '');
+        const url = 'tours.php' + (dest ? '?q=' + encodeURIComponent(dest) : '');
         window.location.href = url;
     });
 })();
@@ -276,7 +267,7 @@
                 <span>Total estimat</span>
                 <strong id="booking-total-price">€ ${tour.price}</strong>
             </div>
-            <a href="login.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Rezervă acum</a>
+            <a href="login.php" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Rezervă acum</a>
             <p style="text-align:center;font-size:0.8rem;color:var(--gray-400);margin-top:0.8rem;">Trebuie să fii autentificat pentru a rezerva.</p>`;
 
         // Live price calculator

@@ -1,33 +1,9 @@
-﻿<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodTrip &mdash; Inregistrare</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body class="inner-page">
-    <!-- Custom Cursor -->
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-
-    <nav>
-        <div class="logo">
-            <a href="../index.html"><span class="logo-icon">&#9672;</span> MoodTrip</a>
-        </div>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
-        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
-            <span></span><span></span><span></span>
-        </label>
-        <ul class="nav-links">
-            <li><a href="../index.html">Acasa</a></li>
-            <li><a href="tours.html">Excursii</a></li>
-            <li><a href="about.html">Despre noi</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html" class="nav-login">Login</a></li>
-            <li><a href="register.html" class="active btn btn-nav">Inregistrare</a></li>
-        </ul>
-    </nav>
+<?php
+$pageTitle     = 'Inregistrare';
+$currentPage   = 'register';
+$minimalFooter = true;
+include 'includes/header.php';
+?>
 
     <main class="auth-split">
         <div class="auth-split-img">
@@ -69,23 +45,9 @@
                     </div>
                     <button type="submit" class="btn btn-primary">Creeaza cont &#8594;</button>
                 </form>
-                <p class="auth-switch">Ai deja cont? <a href="login.html">Autentifica-te</a></p>
+                <p class="auth-switch">Ai deja cont? <a href="login.php">Autentifica-te</a></p>
             </div>
         </div>
     </main>
 
-    <footer>
-        <div class="footer-bottom">
-            <p>&copy; 2026 MoodTrip. Toate drepturile rezervate.</p>
-            <div class="footer-social">
-                <a href="#" aria-label="Instagram">IG</a>
-                <a href="#" aria-label="Facebook">FB</a>
-                <a href="#" aria-label="Twitter">TW</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
-    <script src="../js/script.js"></script>
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

@@ -10,3 +10,4 @@ vendor/
 *.db
 tmp/
 .*.swp
+tourism_project_master_prompt.md
