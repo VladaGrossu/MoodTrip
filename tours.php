@@ -8,27 +8,27 @@ include 'includes/header.php';
         <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1600&q=80');"></div>
         <div class="page-hero-overlay"></div>
         <div class="page-hero-content">
-            <span class="section-badge">Descopera lumea</span>
-            <h1>Toate Excursiile</h1>
-            <p>Colectia noastra de destinatii premium</p>
+            <span class="section-badge" data-i18n="tours.heroBadge">Descopera lumea</span>
+            <h1 data-i18n="tours.heroTitle">Toate Excursiile</h1>
+            <p data-i18n="tours.heroText">Colectia noastra de destinatii premium</p>
         </div>
     </section>
 
     <section class="filter-section">
-        <input type="text" id="search-tours" placeholder="🔍  Caută o destinație...">
+        <input type="text" id="search-tours" data-i18n-placeholder="tours.searchPlaceholder" placeholder="🔍  Caută o destinație...">
         <div class="filter-tabs">
-            <button class="filter-tab active" data-filter="all">Toate</button>
-            <button class="filter-tab" data-filter="moldova">Moldova</button>
-            <button class="filter-tab" data-filter="europa">Europa</button>
-            <button class="filter-tab" data-filter="asia">Asia</button>
-            <button class="filter-tab" data-filter="aventura">Aventură</button>
+            <button class="filter-tab active" data-filter="all" data-i18n="tours.filter.all">Toate</button>
+            <button class="filter-tab" data-filter="moldova" data-i18n="tours.filter.moldova">Moldova</button>
+            <button class="filter-tab" data-filter="europa" data-i18n="tours.filter.europe">Europa</button>
+            <button class="filter-tab" data-filter="asia" data-i18n="tours.filter.asia">Asia</button>
+            <button class="filter-tab" data-filter="aventura" data-i18n="tours.filter.adventure">Aventură</button>
         </div>
         <div class="filter-sort">
             <select id="sort-tours">
-                <option value="default">Sortare: Recomandate</option>
-                <option value="price-asc">Preț: Crescător</option>
-                <option value="price-desc">Preț: Descrescător</option>
-                <option value="rating">Rating</option>
+                <option value="default" data-i18n="tours.sort.default">Sortare: Recomandate</option>
+                <option value="price-asc" data-i18n="tours.sort.priceAsc">Preț: Crescător</option>
+                <option value="price-desc" data-i18n="tours.sort.priceDesc">Preț: Descrescător</option>
+                <option value="rating" data-i18n="tours.sort.rating">Rating</option>
             </select>
         </div>
     </section>
@@ -262,7 +262,7 @@ include 'includes/header.php';
             </div>
 
         </div>
-        <p class="no-results" id="no-results-msg" style="display:none;">Nicio excursie găsită pentru căutarea ta. Încearcă alți termeni.</p>
+        <p class="no-results" id="no-results-msg" data-i18n="tours.noResults" style="display:none;">Nicio excursie găsită pentru căutarea ta. Încearcă alți termeni.</p>
     </section>
 
 <?php include 'includes/footer.php'; ?>

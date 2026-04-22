@@ -18,36 +18,36 @@ if (!isset($extraScripts))  $extraScripts  = [];
                 <a href="index.php" class="footer-logo">
                     <span class="logo-icon">◈</span> MoodTrip
                 </a>
-                <p>Agenție de turism premium. Creăm amintiri de neuitat pentru toată viața.</p>
+                <p data-i18n="footer.description">Agenție de turism premium. Creăm amintiri de neuitat pentru toată viața.</p>
             </div>
             <div class="footer-links-group">
-                <h4>Destinații</h4>
+                <h4 data-i18n="footer.destinations">Destinații</h4>
                 <ul>
-                    <li><a href="tours.php">Europa</a></li>
-                    <li><a href="tours.php">Asia</a></li>
-                    <li><a href="tours.php">America</a></li>
-                    <li><a href="tours.php">Africa</a></li>
+                    <li><a href="tours.php" data-i18n="footer.destination.europe">Europa</a></li>
+                    <li><a href="tours.php" data-i18n="footer.destination.asia">Asia</a></li>
+                    <li><a href="tours.php" data-i18n="footer.destination.america">America</a></li>
+                    <li><a href="tours.php" data-i18n="footer.destination.africa">Africa</a></li>
                 </ul>
             </div>
             <div class="footer-links-group">
-                <h4>Companie</h4>
+                <h4 data-i18n="footer.company">Companie</h4>
                 <ul>
-                    <li><a href="about.php">Despre noi</a></li>
-                    <li><a href="contact.php">Contact</a></li>
-                    <li><a href="tours.php">Excursii</a></li>
+                    <li><a href="about.php" data-i18n="footer.company.about">Despre noi</a></li>
+                    <li><a href="contact.php" data-i18n="footer.company.contact">Contact</a></li>
+                    <li><a href="tours.php" data-i18n="footer.company.tours">Excursii</a></li>
                 </ul>
             </div>
             <div class="footer-links-group">
-                <h4>Cont</h4>
+                <h4 data-i18n="footer.account">Cont</h4>
                 <ul>
-                    <li><a href="login.php">Login</a></li>
-                    <li><a href="register.php">Înregistrare</a></li>
+                    <li><a href="login.php" data-i18n="footer.account.login">Login</a></li>
+                    <li><a href="register.php" data-i18n="footer.account.register">Înregistrare</a></li>
                 </ul>
             </div>
         </div>
 <?php endif; ?>
         <div class="footer-bottom">
-            <p>&copy; <?php echo date('Y'); ?> MoodTrip. Toate drepturile rezervate.</p>
+            <p>&copy; <?php echo date('Y'); ?> MoodTrip. <span data-i18n="footer.rights">Toate drepturile rezervate.</span></p>
             <div class="footer-social">
                 <a href="#" aria-label="Instagram">IG</a>
                 <a href="#" aria-label="Facebook">FB</a>
@@ -59,6 +59,9 @@ if (!isset($extraScripts))  $extraScripts  = [];
 <?php foreach ($extraScripts as $script): ?>
     <script src="<?php echo htmlspecialchars($script); ?>"></script>
 <?php endforeach; ?>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ro.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
     <script src="js/script.js"></script>
 </body>

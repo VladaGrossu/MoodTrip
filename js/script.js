@@ -3,15 +3,895 @@
    Interactivitate completă
    ============================================= */
 
+const MoodTripPreferences = (() => {
+    const STORAGE_KEYS = {
+        language: 'moodtrip_language',
+        currency: 'moodtrip_currency'
+    };
+
+    const DEFAULT_STATE = {
+        language: 'ro',
+        currency: 'eur'
+    };
+
+    const LOCALES = {
+        ro: 'ro-RO',
+        ru: 'ru-RU',
+        en: 'en-US'
+    };
+
+    const CURRENCIES = {
+        eur: { rate: 1, prefix: '€ ', suffix: '', fractionDigits: 0 },
+        ron: { rate: 4.97, prefix: '', suffix: ' RON', fractionDigits: 2 },
+        mdl: { rate: 19.35, prefix: '', suffix: ' MDL', fractionDigits: 2 }
+    };
+
+    const TRANSLATIONS = {
+        ro: {
+            'control.language': 'Limbă',
+            'control.currency': 'Valută',
+            'language.ro': 'Română',
+            'language.ru': 'Русский',
+            'language.en': 'English',
+            'currency.mdl': 'MDL',
+            'currency.ron': 'RON',
+            'currency.eur': 'EUR',
+            'nav.menu': 'Meniu',
+            'nav.home': 'Acasă',
+            'nav.tours': 'Excursii',
+            'nav.about': 'Despre noi',
+            'nav.contact': 'Contact',
+            'nav.login': 'Login',
+            'nav.register': 'Înregistrare',
+            'common.details': 'Detalii',
+            'common.search': 'Caută',
+            'common.exploreTours': 'Explorează Excursii',
+            'common.learnMore': 'Află mai mult',
+            'common.seeAllTours': 'Vezi toate excursiile →',
+            'common.bookNow': 'Rezervă acum',
+            'common.subscribe': 'Abonare',
+            'common.backToTop': 'Înapoi sus',
+            'price.from': 'de la',
+            'price.perShort': '/ pers.',
+            'price.perPerson': '/ persoană',
+            'tour.descriptionTitle': 'Descriere',
+            'tour.galleryTitle': 'Galerie Foto',
+            'tour.includesTitle': 'Ce include',
+            'tour.itineraryTitle': 'Itinerar',
+            'tour.reviewsTitle': 'Recenzii',
+            'tour.firstReview': 'Fii primul care lasă o recenzie!',
+            'tour.photoAlt': 'Foto',
+            'tour.lightboxClose': 'Închide',
+            'tour.lightboxPrev': 'Anterior',
+            'tour.lightboxNext': 'Următor',
+            'booking.bookTrip': 'Rezervă excursia',
+            'booking.duration': 'Durată',
+            'booking.group': 'Grup',
+            'booking.location': 'Locație',
+            'booking.rating': 'Rating',
+            'booking.departureDate': 'Data plecării',
+            'booking.chooseDate': 'Alege data plecării',
+            'booking.people': 'Nr. persoane',
+            'booking.total': 'Total estimat',
+            'booking.loginRequired': 'Trebuie să fii autentificat pentru a rezerva.',
+            'wishlist.saved': 'Adăugat la favorite!',
+            'wishlist.removed': 'Eliminat din favorite.',
+            'wishlist.save': 'Salvează în favorite',
+            'wishlist.remove': 'Elimină din favorite',
+            'newsletter.invalidEmail': 'Email invalid. Verifică adresa.',
+            'newsletter.success': 'Abonat cu succes! Bun venit în familia MoodTrip.',
+            'form.emailRequired': 'Introdu adresa de email.',
+            'form.emailInvalid': 'Email invalid.',
+            'form.emailExample': 'Email invalid. Ex: ion@email.com',
+            'form.passwordRequired': 'Introdu parola.',
+            'form.passwordMinLogin': 'Parola trebuie să aibă minim 6 caractere.',
+            'form.passwordMinRegister': 'Parola trebuie să aibă minim 8 caractere.',
+            'form.loginSuccess': 'Autentificare reușită! Redirecționăm...',
+            'form.nameMin': 'Numele trebuie să aibă minim 3 caractere.',
+            'form.passwordMismatch': 'Parolele nu se potrivesc.',
+            'form.registerSuccess': 'Cont creat cu succes! Redirecționăm...',
+            'form.contactName': 'Introdu numele tău.',
+            'form.contactSubject': 'Introdu subiectul mesajului.',
+            'form.contactMessage': 'Mesajul trebuie să aibă minim 10 caractere.',
+            'form.contactSuccess': '✓ Mesajul a fost trimis! Te vom contacta în curând.',
+            'form.contactToast': 'Mesaj trimis cu succes!',
+            'auth.showPassword': 'Arată parola',
+            'auth.hidePassword': 'Ascunde parola',
+            'footer.description': 'Agenție de turism premium. Creăm amintiri de neuitat pentru toată viața.',
+            'footer.destinations': 'Destinații',
+            'footer.destination.europe': 'Europa',
+            'footer.destination.asia': 'Asia',
+            'footer.destination.america': 'America',
+            'footer.destination.africa': 'Africa',
+            'footer.company': 'Companie',
+            'footer.company.about': 'Despre noi',
+            'footer.company.contact': 'Contact',
+            'footer.company.tours': 'Excursii',
+            'footer.account': 'Cont',
+            'footer.account.login': 'Login',
+            'footer.account.register': 'Înregistrare',
+            'footer.rights': 'Toate drepturile rezervate.'
+        },
+        ru: {
+            'control.language': 'Язык',
+            'control.currency': 'Валюта',
+            'language.ro': 'Румынский',
+            'language.ru': 'Русский',
+            'language.en': 'English',
+            'currency.mdl': 'MDL',
+            'currency.ron': 'RON',
+            'currency.eur': 'EUR',
+            'nav.menu': 'Меню',
+            'nav.home': 'Главная',
+            'nav.tours': 'Туры',
+            'nav.about': 'О нас',
+            'nav.contact': 'Контакты',
+            'nav.login': 'Вход',
+            'nav.register': 'Регистрация',
+            'common.details': 'Подробнее',
+            'common.search': 'Поиск',
+            'common.exploreTours': 'Смотреть туры',
+            'common.learnMore': 'Узнать больше',
+            'common.seeAllTours': 'Смотреть все туры →',
+            'common.bookNow': 'Забронировать',
+            'common.subscribe': 'Подписаться',
+            'common.backToTop': 'Наверх',
+            'price.from': 'от',
+            'price.perShort': '/ чел.',
+            'price.perPerson': '/ человек',
+            'tour.descriptionTitle': 'Описание',
+            'tour.galleryTitle': 'Фотогалерея',
+            'tour.includesTitle': 'Что включено',
+            'tour.itineraryTitle': 'Маршрут',
+            'tour.reviewsTitle': 'Отзывы',
+            'tour.firstReview': 'Оставьте первый отзыв!',
+            'tour.photoAlt': 'Фото',
+            'tour.lightboxClose': 'Закрыть',
+            'tour.lightboxPrev': 'Назад',
+            'tour.lightboxNext': 'Вперед',
+            'booking.bookTrip': 'Забронировать тур',
+            'booking.duration': 'Длительность',
+            'booking.group': 'Группа',
+            'booking.location': 'Локация',
+            'booking.rating': 'Рейтинг',
+            'booking.departureDate': 'Дата выезда',
+            'booking.chooseDate': 'Выберите дату выезда',
+            'booking.people': 'Кол-во человек',
+            'booking.total': 'Итого',
+            'booking.loginRequired': 'Для бронирования нужно войти в аккаунт.',
+            'wishlist.saved': 'Добавлено в избранное!',
+            'wishlist.removed': 'Удалено из избранного.',
+            'wishlist.save': 'Сохранить в избранное',
+            'wishlist.remove': 'Убрать из избранного',
+            'newsletter.invalidEmail': 'Некорректный email. Проверьте адрес.',
+            'newsletter.success': 'Подписка оформлена. Добро пожаловать в MoodTrip.',
+            'form.emailRequired': 'Введите email.',
+            'form.emailInvalid': 'Некорректный email.',
+            'form.emailExample': 'Некорректный email. Пример: ion@email.com',
+            'form.passwordRequired': 'Введите пароль.',
+            'form.passwordMinLogin': 'Пароль должен быть не короче 6 символов.',
+            'form.passwordMinRegister': 'Пароль должен быть не короче 8 символов.',
+            'form.loginSuccess': 'Вход выполнен. Перенаправляем...',
+            'form.nameMin': 'Имя должно содержать минимум 3 символа.',
+            'form.passwordMismatch': 'Пароли не совпадают.',
+            'form.registerSuccess': 'Аккаунт создан. Перенаправляем...',
+            'form.contactName': 'Введите ваше имя.',
+            'form.contactSubject': 'Введите тему сообщения.',
+            'form.contactMessage': 'Сообщение должно содержать минимум 10 символов.',
+            'form.contactSuccess': '✓ Сообщение отправлено! Мы скоро свяжемся с вами.',
+            'form.contactToast': 'Сообщение успешно отправлено!',
+            'auth.showPassword': 'Показать пароль',
+            'auth.hidePassword': 'Скрыть пароль',
+            'footer.description': 'Премиальное туристическое агентство. Создаем воспоминания на всю жизнь.',
+            'footer.destinations': 'Направления',
+            'footer.destination.europe': 'Европа',
+            'footer.destination.asia': 'Азия',
+            'footer.destination.america': 'Америка',
+            'footer.destination.africa': 'Африка',
+            'footer.company': 'Компания',
+            'footer.company.about': 'О нас',
+            'footer.company.contact': 'Контакты',
+            'footer.company.tours': 'Туры',
+            'footer.account': 'Аккаунт',
+            'footer.account.login': 'Вход',
+            'footer.account.register': 'Регистрация',
+            'footer.rights': 'Все права защищены.'
+        },
+        en: {
+            'control.language': 'Language',
+            'control.currency': 'Currency',
+            'language.ro': 'Romanian',
+            'language.ru': 'Russian',
+            'language.en': 'English',
+            'currency.mdl': 'MDL',
+            'currency.ron': 'RON',
+            'currency.eur': 'EUR',
+            'nav.menu': 'Menu',
+            'nav.home': 'Home',
+            'nav.tours': 'Tours',
+            'nav.about': 'About Us',
+            'nav.contact': 'Contact',
+            'nav.login': 'Login',
+            'nav.register': 'Register',
+            'common.details': 'Details',
+            'common.search': 'Search',
+            'common.exploreTours': 'Explore Tours',
+            'common.learnMore': 'Learn More',
+            'common.seeAllTours': 'View All Tours →',
+            'common.bookNow': 'Book Now',
+            'common.subscribe': 'Subscribe',
+            'common.backToTop': 'Back to top',
+            'price.from': 'from',
+            'price.perShort': '/ person',
+            'price.perPerson': '/ person',
+            'tour.descriptionTitle': 'Description',
+            'tour.galleryTitle': 'Photo Gallery',
+            'tour.includesTitle': 'What is Included',
+            'tour.itineraryTitle': 'Itinerary',
+            'tour.reviewsTitle': 'Reviews',
+            'tour.firstReview': 'Be the first to leave a review!',
+            'tour.photoAlt': 'Photo',
+            'tour.lightboxClose': 'Close',
+            'tour.lightboxPrev': 'Previous',
+            'tour.lightboxNext': 'Next',
+            'booking.bookTrip': 'Book this tour',
+            'booking.duration': 'Duration',
+            'booking.group': 'Group',
+            'booking.location': 'Location',
+            'booking.rating': 'Rating',
+            'booking.departureDate': 'Departure date',
+            'booking.chooseDate': 'Choose a departure date',
+            'booking.people': 'Travelers',
+            'booking.total': 'Estimated total',
+            'booking.loginRequired': 'You need to be logged in to book.',
+            'wishlist.saved': 'Added to wishlist!',
+            'wishlist.removed': 'Removed from wishlist.',
+            'wishlist.save': 'Save to wishlist',
+            'wishlist.remove': 'Remove from wishlist',
+            'newsletter.invalidEmail': 'Invalid email. Please check the address.',
+            'newsletter.success': 'Subscribed successfully. Welcome to MoodTrip.',
+            'form.emailRequired': 'Enter your email address.',
+            'form.emailInvalid': 'Invalid email.',
+            'form.emailExample': 'Invalid email. Example: ion@email.com',
+            'form.passwordRequired': 'Enter your password.',
+            'form.passwordMinLogin': 'Password must be at least 6 characters long.',
+            'form.passwordMinRegister': 'Password must be at least 8 characters long.',
+            'form.loginSuccess': 'Login successful. Redirecting...',
+            'form.nameMin': 'Name must be at least 3 characters long.',
+            'form.passwordMismatch': 'Passwords do not match.',
+            'form.registerSuccess': 'Account created successfully. Redirecting...',
+            'form.contactName': 'Enter your name.',
+            'form.contactSubject': 'Enter the message subject.',
+            'form.contactMessage': 'Message must be at least 10 characters long.',
+            'form.contactSuccess': '✓ Message sent! We will contact you soon.',
+            'form.contactToast': 'Message sent successfully!',
+            'auth.showPassword': 'Show password',
+            'auth.hidePassword': 'Hide password',
+            'footer.description': 'Premium travel agency. We create unforgettable memories for life.',
+            'footer.destinations': 'Destinations',
+            'footer.destination.europe': 'Europe',
+            'footer.destination.asia': 'Asia',
+            'footer.destination.america': 'America',
+            'footer.destination.africa': 'Africa',
+            'footer.company': 'Company',
+            'footer.company.about': 'About Us',
+            'footer.company.contact': 'Contact',
+            'footer.company.tours': 'Tours',
+            'footer.account': 'Account',
+            'footer.account.login': 'Login',
+            'footer.account.register': 'Register',
+            'footer.rights': 'All rights reserved.'
+        }
+    };
+
+    const PAGE_TRANSLATIONS = {
+        ro: {
+            'home.heroBadge': '✦ Experiențe de Neuitat',
+            'home.heroTitle': 'Descoperă <em>frumusețea</em><br>lumii cu MoodTrip',
+            'home.heroText': 'Excursii premium pe toate continentele. Plaje tropicale, orașe istorice, aventuri și cultură pură.',
+            'home.destinationLabel': 'Destinație',
+            'home.destinationPlaceholder': 'Paris, Bali, Tokyo...',
+            'home.departureLabel': 'Data plecării',
+            'home.travelersLabel': 'Călători',
+            'home.travelers.one': '1 persoană',
+            'home.travelers.two': '2 persoane',
+            'home.travelers.group': '3+ persoane',
+            'home.scroll': 'Scroll',
+            'home.popularBadge': 'Alegerile noastre',
+            'home.popularTitle': 'Excursii Populare',
+            'home.popularText': 'Cele mai apreciate destinații de clienții noștri',
+            'home.featuresBadge': 'De ce MoodTrip?',
+            'home.featuresTitle': 'Călătorii cu suflet',
+            'home.featuresText': 'Oferim mai mult decât o simplă excursie — o experiență completă',
+            'home.highlightBadge': 'Destinația lunii',
+            'home.highlightTitle': 'Alpii Elvețieni',
+            'home.highlightText': 'Peisaje de vis, aer pur de munte și sate fermecătoare. Descoperiți Elveția acum cu un pachet exclusiv MoodTrip.',
+            'home.highlightItem1': '✓ Cazare de lux 5 stele',
+            'home.highlightItem2': '✓ Transfer privat inclus',
+            'home.highlightItem3': '✓ Ghid personal dedicat',
+            'home.highlightItem4': '✓ Asigurare de călătorie',
+            'home.testimonialsBadge': 'Ce spun clienții',
+            'home.testimonialsTitle': 'Povești reale de călătorie',
+            'home.testimonialsText': 'Mii de oameni au ales MoodTrip. Iată ce spun ei.',
+            'home.newsletterTitle': 'Inspirație în inbox-ul tău',
+            'home.newsletterText': 'Abonează-te și primești oferte exclusive, ghiduri de călătorie și inspirație săptămânală.',
+            'home.newsletterPlaceholder': 'adresa@email.com',
+            'tours.heroBadge': 'Descoperă lumea',
+            'tours.heroTitle': 'Toate Excursiile',
+            'tours.heroText': 'Colecția noastră de destinații premium',
+            'tours.searchPlaceholder': '🔍  Caută o destinație...',
+            'tours.filter.all': 'Toate',
+            'tours.filter.moldova': 'Moldova',
+            'tours.filter.europe': 'Europa',
+            'tours.filter.asia': 'Asia',
+            'tours.filter.adventure': 'Aventură',
+            'tours.sort.default': 'Sortare: Recomandate',
+            'tours.sort.priceAsc': 'Preț: Crescător',
+            'tours.sort.priceDesc': 'Preț: Descrescător',
+            'tours.sort.rating': 'Rating',
+            'tours.noResults': 'Nicio excursie găsită pentru căutarea ta. Încearcă alți termeni.',
+            'about.heroBadge': 'Cine suntem',
+            'about.heroTitle': 'Despre MoodTrip',
+            'about.heroText': 'Pasionați de călătorii, dedicați experiențelor autentice',
+            'about.storyTitle': 'Povestea noastră',
+            'about.storyCta': 'Descoperă excursiile noastre',
+            'about.teamBadge': 'Oamenii noștri',
+            'about.teamTitle': 'Echipa noastră',
+            'contact.heroBadge': 'Suntem aproape',
+            'contact.heroTitle': 'Contactează-ne',
+            'contact.heroText': 'Echipa noastră îți răspunde în maxim 24 de ore',
+            'contact.infoBadge': 'Hai să vorbim',
+            'contact.infoTitle': 'Informații de contact',
+            'contact.infoText': 'Echipa MoodTrip îți răspunde în maxim 24 de ore. Scrie-ne sau sună-ne direct!',
+            'contact.address': 'Adresa',
+            'contact.phone': 'Telefon',
+            'contact.email': 'Email',
+            'contact.hours': 'Program',
+            'contact.hoursValue': 'Luni – Vineri, 09:00 – 18:00',
+            'contact.formBadge': 'Mesaj direct',
+            'contact.formTitle': 'Trimite un mesaj',
+            'contact.form.name': 'Nume complet',
+            'contact.form.email': 'Email',
+            'contact.form.subject': 'Subiect',
+            'contact.form.message': 'Mesaj',
+            'contact.form.submit': 'Trimite mesajul →',
+            'contact.form.namePlaceholder': 'Ion Popescu',
+            'contact.form.emailPlaceholder': 'ion@email.com',
+            'contact.form.subjectPlaceholder': 'Ex: Intrebare despre Bali',
+            'contact.form.messagePlaceholder': 'Scrie mesajul tău aici...',
+            'login.overlayText': 'Autentifică-te și pornește aventura ta perfectă.',
+            'login.title': 'Bun venit!',
+            'login.text': 'Intră în contul tău pentru a rezerva excursii.',
+            'login.password': 'Parola',
+            'login.forgot': 'Ai uitat parola?',
+            'login.submit': 'Intră în cont →',
+            'login.divider': 'sau continuă cu',
+            'login.switch': 'Nu ai cont? <a href="register.php">Creează unul aici</a>',
+            'register.overlayText': 'Creează-ți contul și descoperă lumea împreună cu noi.',
+            'register.title': 'Creează cont',
+            'register.text': 'Înregistrează-te pentru a putea rezerva excursii.',
+            'register.name': 'Nume complet',
+            'register.password': 'Parola',
+            'register.confirm': 'Confirmă parola',
+            'register.terms': 'Accept <a href="#" style="color:var(--coral);">Termenii si conditiile</a> si <a href="#" style="color:var(--coral);">Politica de confidentialitate</a>',
+            'register.submit': 'Creează cont →',
+            'register.switch': 'Ai deja cont? <a href="login.php">Autentifică-te</a>'
+        },
+        ru: {
+            'home.heroBadge': '✦ Незабываемые впечатления',
+            'home.heroTitle': 'Откройте <em>красоту</em><br>мира вместе с MoodTrip',
+            'home.heroText': 'Премиальные туры на всех континентах. Тропические пляжи, исторические города, приключения и чистая культура.',
+            'home.destinationLabel': 'Направление',
+            'home.destinationPlaceholder': 'Париж, Бали, Токио...',
+            'home.departureLabel': 'Дата выезда',
+            'home.travelersLabel': 'Путешественники',
+            'home.travelers.one': '1 человек',
+            'home.travelers.two': '2 человека',
+            'home.travelers.group': '3+ человека',
+            'home.scroll': 'Листать',
+            'home.popularBadge': 'Наш выбор',
+            'home.popularTitle': 'Популярные туры',
+            'home.popularText': 'Самые любимые направления наших клиентов',
+            'home.featuresBadge': 'Почему MoodTrip?',
+            'home.featuresTitle': 'Путешествия с душой',
+            'home.featuresText': 'Мы предлагаем больше, чем просто поездку — полноценный опыт',
+            'home.highlightBadge': 'Направление месяца',
+            'home.highlightTitle': 'Швейцарские Альпы',
+            'home.highlightText': 'Сказочные пейзажи, чистый горный воздух и уютные деревни. Откройте Швейцарию с эксклюзивным пакетом MoodTrip.',
+            'home.highlightItem1': '✓ Роскошное проживание 5 звезд',
+            'home.highlightItem2': '✓ Частный трансфер включен',
+            'home.highlightItem3': '✓ Персональный гид',
+            'home.highlightItem4': '✓ Туристическая страховка',
+            'home.testimonialsBadge': 'Что говорят клиенты',
+            'home.testimonialsTitle': 'Реальные истории путешествий',
+            'home.testimonialsText': 'Тысячи людей выбрали MoodTrip. Вот что они говорят.',
+            'home.newsletterTitle': 'Вдохновение прямо в почту',
+            'home.newsletterText': 'Подпишитесь и получайте эксклюзивные предложения, путеводители и еженедельное вдохновение.',
+            'home.newsletterPlaceholder': 'email@address.com',
+            'tours.heroBadge': 'Откройте мир',
+            'tours.heroTitle': 'Все туры',
+            'tours.heroText': 'Наша коллекция премиальных направлений',
+            'tours.searchPlaceholder': '🔍  Найти направление...',
+            'tours.filter.all': 'Все',
+            'tours.filter.moldova': 'Молдова',
+            'tours.filter.europe': 'Европа',
+            'tours.filter.asia': 'Азия',
+            'tours.filter.adventure': 'Приключения',
+            'tours.sort.default': 'Сортировка: Рекомендуемые',
+            'tours.sort.priceAsc': 'Цена: по возрастанию',
+            'tours.sort.priceDesc': 'Цена: по убыванию',
+            'tours.sort.rating': 'Рейтинг',
+            'tours.noResults': 'По вашему запросу туры не найдены. Попробуйте другие слова.',
+            'about.heroBadge': 'Кто мы',
+            'about.heroTitle': 'О MoodTrip',
+            'about.heroText': 'Мы любим путешествия и создаем подлинные впечатления',
+            'about.storyTitle': 'Наша история',
+            'about.storyCta': 'Открыть наши туры',
+            'about.teamBadge': 'Наша команда',
+            'about.teamTitle': 'Люди MoodTrip',
+            'contact.heroBadge': 'Мы рядом',
+            'contact.heroTitle': 'Свяжитесь с нами',
+            'contact.heroText': 'Наша команда отвечает в течение 24 часов',
+            'contact.infoBadge': 'Давайте поговорим',
+            'contact.infoTitle': 'Контактная информация',
+            'contact.infoText': 'Команда MoodTrip отвечает максимум за 24 часа. Напишите или позвоните нам напрямую.',
+            'contact.address': 'Адрес',
+            'contact.phone': 'Телефон',
+            'contact.email': 'Email',
+            'contact.hours': 'График',
+            'contact.hoursValue': 'Понедельник – Пятница, 09:00 – 18:00',
+            'contact.formBadge': 'Прямое сообщение',
+            'contact.formTitle': 'Отправить сообщение',
+            'contact.form.name': 'Полное имя',
+            'contact.form.email': 'Email',
+            'contact.form.subject': 'Тема',
+            'contact.form.message': 'Сообщение',
+            'contact.form.submit': 'Отправить сообщение →',
+            'contact.form.namePlaceholder': 'Ион Попеску',
+            'contact.form.emailPlaceholder': 'ion@email.com',
+            'contact.form.subjectPlaceholder': 'Например: вопрос о Бали',
+            'contact.form.messagePlaceholder': 'Напишите ваше сообщение здесь...',
+            'login.overlayText': 'Войдите и начните свое идеальное путешествие.',
+            'login.title': 'С возвращением!',
+            'login.text': 'Войдите в аккаунт, чтобы бронировать туры.',
+            'login.password': 'Пароль',
+            'login.forgot': 'Забыли пароль?',
+            'login.submit': 'Войти →',
+            'login.divider': 'или продолжить через',
+            'login.switch': 'Нет аккаунта? <a href="register.php">Создайте его здесь</a>',
+            'register.overlayText': 'Создайте аккаунт и откройте мир вместе с нами.',
+            'register.title': 'Создать аккаунт',
+            'register.text': 'Зарегистрируйтесь, чтобы бронировать туры.',
+            'register.name': 'Полное имя',
+            'register.password': 'Пароль',
+            'register.confirm': 'Подтвердите пароль',
+            'register.terms': 'Я принимаю <a href="#" style="color:var(--coral);">Условия использования</a> и <a href="#" style="color:var(--coral);">Политику конфиденциальности</a>',
+            'register.submit': 'Создать аккаунт →',
+            'register.switch': 'Уже есть аккаунт? <a href="login.php">Войти</a>'
+        },
+        en: {
+            'home.heroBadge': '✦ Unforgettable Experiences',
+            'home.heroTitle': 'Discover the <em>beauty</em><br>of the world with MoodTrip',
+            'home.heroText': 'Premium tours across every continent. Tropical beaches, historic cities, adventure, and pure culture.',
+            'home.destinationLabel': 'Destination',
+            'home.destinationPlaceholder': 'Paris, Bali, Tokyo...',
+            'home.departureLabel': 'Departure Date',
+            'home.travelersLabel': 'Travelers',
+            'home.travelers.one': '1 traveler',
+            'home.travelers.two': '2 travelers',
+            'home.travelers.group': '3+ travelers',
+            'home.scroll': 'Scroll',
+            'home.popularBadge': 'Our picks',
+            'home.popularTitle': 'Popular Tours',
+            'home.popularText': 'The destinations our clients love most',
+            'home.featuresBadge': 'Why MoodTrip?',
+            'home.featuresTitle': 'Travel with soul',
+            'home.featuresText': 'We offer more than a tour — we deliver a complete experience',
+            'home.highlightBadge': 'Destination of the month',
+            'home.highlightTitle': 'Swiss Alps',
+            'home.highlightText': 'Dreamy landscapes, crisp mountain air, and charming villages. Discover Switzerland now with an exclusive MoodTrip package.',
+            'home.highlightItem1': '✓ Luxury 5-star accommodation',
+            'home.highlightItem2': '✓ Private transfer included',
+            'home.highlightItem3': '✓ Dedicated personal guide',
+            'home.highlightItem4': '✓ Travel insurance',
+            'home.testimonialsBadge': 'What clients say',
+            'home.testimonialsTitle': 'Real travel stories',
+            'home.testimonialsText': 'Thousands of travelers chose MoodTrip. Here is what they say.',
+            'home.newsletterTitle': 'Inspiration in your inbox',
+            'home.newsletterText': 'Subscribe for exclusive offers, travel guides, and weekly inspiration.',
+            'home.newsletterPlaceholder': 'email@address.com',
+            'tours.heroBadge': 'Discover the world',
+            'tours.heroTitle': 'All Tours',
+            'tours.heroText': 'Our collection of premium destinations',
+            'tours.searchPlaceholder': '🔍  Search a destination...',
+            'tours.filter.all': 'All',
+            'tours.filter.moldova': 'Moldova',
+            'tours.filter.europe': 'Europe',
+            'tours.filter.asia': 'Asia',
+            'tours.filter.adventure': 'Adventure',
+            'tours.sort.default': 'Sort: Featured',
+            'tours.sort.priceAsc': 'Price: Low to High',
+            'tours.sort.priceDesc': 'Price: High to Low',
+            'tours.sort.rating': 'Rating',
+            'tours.noResults': 'No tours found for your search. Try different keywords.',
+            'about.heroBadge': 'Who we are',
+            'about.heroTitle': 'About MoodTrip',
+            'about.heroText': 'Travel lovers dedicated to authentic experiences',
+            'about.storyTitle': 'Our story',
+            'about.storyCta': 'Discover our tours',
+            'about.teamBadge': 'Our people',
+            'about.teamTitle': 'Our team',
+            'contact.heroBadge': 'We are close by',
+            'contact.heroTitle': 'Contact Us',
+            'contact.heroText': 'Our team replies within 24 hours',
+            'contact.infoBadge': 'Let’s talk',
+            'contact.infoTitle': 'Contact Information',
+            'contact.infoText': 'The MoodTrip team replies within 24 hours. Write to us or call us directly.',
+            'contact.address': 'Address',
+            'contact.phone': 'Phone',
+            'contact.email': 'Email',
+            'contact.hours': 'Hours',
+            'contact.hoursValue': 'Monday – Friday, 09:00 – 18:00',
+            'contact.formBadge': 'Direct message',
+            'contact.formTitle': 'Send a message',
+            'contact.form.name': 'Full name',
+            'contact.form.email': 'Email',
+            'contact.form.subject': 'Subject',
+            'contact.form.message': 'Message',
+            'contact.form.submit': 'Send message →',
+            'contact.form.namePlaceholder': 'Ion Popescu',
+            'contact.form.emailPlaceholder': 'ion@email.com',
+            'contact.form.subjectPlaceholder': 'Example: Question about Bali',
+            'contact.form.messagePlaceholder': 'Write your message here...',
+            'login.overlayText': 'Sign in and start your perfect adventure.',
+            'login.title': 'Welcome back!',
+            'login.text': 'Log into your account to book tours.',
+            'login.password': 'Password',
+            'login.forgot': 'Forgot password?',
+            'login.submit': 'Log In →',
+            'login.divider': 'or continue with',
+            'login.switch': 'No account yet? <a href="register.php">Create one here</a>',
+            'register.overlayText': 'Create your account and discover the world with us.',
+            'register.title': 'Create account',
+            'register.text': 'Register to start booking tours.',
+            'register.name': 'Full name',
+            'register.password': 'Password',
+            'register.confirm': 'Confirm password',
+            'register.terms': 'I accept the <a href="#" style="color:var(--coral);">Terms and Conditions</a> and the <a href="#" style="color:var(--coral);">Privacy Policy</a>',
+            'register.submit': 'Create account →',
+            'register.switch': 'Already have an account? <a href="login.php">Sign in</a>'
+        }
+    };
+
+    Object.keys(PAGE_TRANSLATIONS).forEach(language => {
+        Object.assign(TRANSLATIONS[language], PAGE_TRANSLATIONS[language]);
+    });
+
+    const TOUR_COPY = {
+        1: {
+            ro: { title: 'Paris — Orașul Luminilor', cardLocation: 'Franța', detailLocation: 'Paris, Franța', duration: '7 zile', group: 'Max. 15 pers.', description: 'Turnul Eiffel, Louvre, Montmartre — romantism și artă în capitala Franței.' },
+            ru: { title: 'Париж — город огней', cardLocation: 'Франция', detailLocation: 'Париж, Франция', duration: '7 дней', group: 'Макс. 15 чел.', description: 'Эйфелева башня, Лувр, Монмартр — романтика и искусство в столице Франции.' },
+            en: { title: 'Paris — City of Lights', cardLocation: 'France', detailLocation: 'Paris, France', duration: '7 days', group: 'Max. 15 guests', description: 'Eiffel Tower, Louvre, Montmartre — romance and art in the heart of France.' }
+        },
+        2: {
+            ro: { title: 'Bali — Insula Zeilor', cardLocation: 'Indonezia', detailLocation: 'Bali, Indonezia', duration: '10 zile', group: 'Max. 12 pers.', description: 'Temple sacre, orezării în terase, plaje cu apus spectaculos.' },
+            ru: { title: 'Бали — остров богов', cardLocation: 'Индонезия', detailLocation: 'Бали, Индонезия', duration: '10 дней', group: 'Макс. 12 чел.', description: 'Священные храмы, рисовые террасы и пляжи с незабываемыми закатами.' },
+            en: { title: 'Bali — Island of the Gods', cardLocation: 'Indonesia', detailLocation: 'Bali, Indonesia', duration: '10 days', group: 'Max. 12 guests', description: 'Sacred temples, emerald rice terraces, and beaches with dramatic sunsets.' }
+        },
+        3: {
+            ro: { title: 'Tokyo — Tradiție și Viitor', cardLocation: 'Japonia', detailLocation: 'Tokyo, Japonia', duration: '12 zile', group: 'Max. 10 pers.', description: 'Shibuya, temple antice, sushi autentic și tehnologie de ultimă oră.' },
+            ru: { title: 'Токио — традиции и будущее', cardLocation: 'Япония', detailLocation: 'Токио, Япония', duration: '12 дней', group: 'Макс. 10 чел.', description: 'Сибуя, древние храмы, настоящий суши и технологии будущего.' },
+            en: { title: 'Tokyo — Tradition and Future', cardLocation: 'Japan', detailLocation: 'Tokyo, Japan', duration: '12 days', group: 'Max. 10 guests', description: 'Shibuya, ancient temples, authentic sushi, and cutting-edge tech.' }
+        },
+        10: {
+            ro: { title: 'Tur al Vinariilor', cardLocation: 'Moldova', detailLocation: 'Cricova, Moldova', duration: '2 zile', group: 'Max. 20 pers.', description: 'Cricova, Mileștii Mici, Purcari — degustări și povești cu vin premium.' },
+            ru: { title: 'Винный тур', cardLocation: 'Молдова', detailLocation: 'Крикова, Молдова', duration: '2 дня', group: 'Макс. 20 чел.', description: 'Крикова, Милештий Мичь, Пуркарь — дегустации и истории о премиальных винах.' },
+            en: { title: 'Wine Tour', cardLocation: 'Moldova', detailLocation: 'Cricova, Moldova', duration: '2 days', group: 'Max. 20 guests', description: 'Cricova, Mileștii Mici, Purcari — tastings and stories behind premium wines.' }
+        },
+        11: {
+            ro: { title: 'Circuit Mănăstiri', cardLocation: 'Moldova', detailLocation: 'Orheiul Vechi, Moldova', duration: '1 zi', group: 'Max. 25 pers.', description: 'Orheiul Vechi, Saharna, Tipova — istorie și spiritualitate autentică.' },
+            ru: { title: 'Маршрут по монастырям', cardLocation: 'Молдова', detailLocation: 'Старый Орхей, Молдова', duration: '1 день', group: 'Макс. 25 чел.', description: 'Старый Орхей, Сахарна, Цыпова — история и живая духовность.' },
+            en: { title: 'Monastery Circuit', cardLocation: 'Moldova', detailLocation: 'Old Orhei, Moldova', duration: '1 day', group: 'Max. 25 guests', description: 'Old Orhei, Saharna, Tipova — history and authentic spiritual heritage.' }
+        },
+        12: {
+            ro: { title: 'Aventură în Natură', cardLocation: 'Moldova', duration: '3 zile', description: 'Drumeții prin Codrii Moldovei, camping, activități outdoor premium.' },
+            ru: { title: 'Приключение на природе', cardLocation: 'Молдова', duration: '3 дня', description: 'Походы по молдавским Кодрам, кемпинг и насыщенный outdoor-отдых.' },
+            en: { title: 'Nature Adventure', cardLocation: 'Moldova', duration: '3 days', description: 'Hiking in Moldova’s forests, camping, and premium outdoor experiences.' }
+        },
+        13: {
+            ro: { title: 'Chișinău City Tour', cardLocation: 'Chișinău', duration: '4 ore', description: 'Parcul Catedralei, Casa Guvernului, Piața Centrală — city walk premium.' },
+            ru: { title: 'Городской тур по Кишиневу', cardLocation: 'Кишинев', duration: '4 часа', description: 'Соборный парк, Дом правительства, Центральный рынок — премиальный city walk.' },
+            en: { title: 'Chișinău City Tour', cardLocation: 'Chișinău', duration: '4 hours', description: 'Cathedral Park, Government House, Central Market — a premium city walk.' }
+        },
+        14: {
+            ro: { title: 'Descoperă Găgăuzia', cardLocation: 'Găgăuzia', duration: '2 zile', description: 'Comrat, vinăria Kazayak, tradiții turcice, gastronomie locală unică.' },
+            ru: { title: 'Откройте Гагаузию', cardLocation: 'Гагаузия', duration: '2 дня', description: 'Комрат, винодельня Kazayak, тюркские традиции и уникальная кухня региона.' },
+            en: { title: 'Discover Gagauzia', cardLocation: 'Gagauzia', duration: '2 days', description: 'Comrat, Kazayak winery, Turkic traditions, and distinctive local cuisine.' }
+        },
+        15: {
+            ro: { title: 'Soroca — Cetatea și Nistrul', cardLocation: 'Soroca', duration: '1 zi', description: 'Cetatea Soroca, Lumânarea Recunoștinței, Nistrul maiestuos.' },
+            ru: { title: 'Сорока — крепость и Днестр', cardLocation: 'Сорока', duration: '1 день', description: 'Сорокская крепость, Свеча благодарности и величественный Днестр.' },
+            en: { title: 'Soroca — Fortress and Dniester', cardLocation: 'Soroca', duration: '1 day', description: 'Soroca Fortress, the Candle of Gratitude, and the majestic Dniester River.' }
+        },
+        20: {
+            ro: { title: 'Alpii Elvețieni', cardLocation: 'Elveția', detailLocation: 'Zermatt, Elveția', duration: '8 zile', group: 'Max. 12 pers.', description: 'Zermatt, Interlaken, Geneva — peisaje de vis și aer pur de munte.' },
+            ru: { title: 'Швейцарские Альпы', cardLocation: 'Швейцария', detailLocation: 'Церматт, Швейцария', duration: '8 дней', group: 'Макс. 12 чел.', description: 'Церматт, Интерлакен, Женева — сказочные пейзажи и чистый горный воздух.' },
+            en: { title: 'Swiss Alps', cardLocation: 'Switzerland', detailLocation: 'Zermatt, Switzerland', duration: '8 days', group: 'Max. 12 guests', description: 'Zermatt, Interlaken, Geneva — dreamlike landscapes and crisp alpine air.' }
+        }
+    };
+
+    const state = {
+        language: localStorage.getItem(STORAGE_KEYS.language) || DEFAULT_STATE.language,
+        currency: localStorage.getItem(STORAGE_KEYS.currency) || DEFAULT_STATE.currency
+    };
+
+    function t(key) {
+        return TRANSLATIONS[state.language]?.[key] || TRANSLATIONS.ro[key] || key;
+    }
+
+    function getLocale() {
+        return LOCALES[state.language] || LOCALES.ro;
+    }
+
+    function getFlatpickrLocale() {
+        if (state.language === 'ru') return window.flatpickr?.l10ns?.ru || window.flatpickr?.l10ns?.default;
+        if (state.language === 'en') return window.flatpickr?.l10ns?.default;
+        return window.flatpickr?.l10ns?.ro || window.flatpickr?.l10ns?.default;
+    }
+
+    function formatCurrency(amountInEur) {
+        const config = CURRENCIES[state.currency] || CURRENCIES.eur;
+        const converted = Number(amountInEur || 0) * config.rate;
+        const formatted = new Intl.NumberFormat(getLocale(), {
+            minimumFractionDigits: config.fractionDigits,
+            maximumFractionDigits: config.fractionDigits
+        }).format(converted);
+
+        return `${config.prefix}${formatted}${config.suffix}`.trim();
+    }
+
+    function getTourCopy(id, fallback = {}) {
+        const localized = TOUR_COPY[id]?.[state.language] || TOUR_COPY[id]?.ro || {};
+        return {
+            title: localized.title || fallback.title || '',
+            cardLocation: localized.cardLocation || fallback.location || '',
+            detailLocation: localized.detailLocation || fallback.location || localized.cardLocation || '',
+            duration: localized.duration || fallback.duration || '',
+            group: localized.group || fallback.group || '',
+            description: localized.description || ''
+        };
+    }
+
+    function applyTranslations(root = document) {
+        root.querySelectorAll('[data-i18n]').forEach(element => {
+            const key = element.dataset.i18n;
+            if (!key) return;
+            if (element.dataset.i18nHtml === 'true') {
+                element.innerHTML = t(key);
+                return;
+            }
+            element.textContent = t(key);
+        });
+
+        root.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+            element.setAttribute('placeholder', t(element.dataset.i18nPlaceholder));
+        });
+
+        root.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+            element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+        });
+    }
+
+    function applyGlobalText(root = document) {
+        root.querySelectorAll('.price-from').forEach(element => {
+            element.textContent = t('price.from');
+        });
+
+        root.querySelectorAll('.price-per').forEach(element => {
+            const isBooking = !!element.closest('.booking-price');
+            element.textContent = t(isBooking ? 'price.perPerson' : 'price.perShort');
+        });
+
+        root.querySelectorAll('.btn-card').forEach(element => {
+            element.textContent = t('common.details');
+        });
+
+        const backToTop = document.getElementById('back-to-top');
+        if (backToTop) backToTop.setAttribute('aria-label', t('common.backToTop'));
+
+        document.querySelectorAll('.password-toggle').forEach(button => {
+            const target = document.getElementById(button.dataset.target || '');
+            const isHidden = !target || target.type === 'password';
+            button.setAttribute('aria-label', t(isHidden ? 'auth.showPassword' : 'auth.hidePassword'));
+        });
+    }
+
+    function applyTourCards(root = document) {
+        root.querySelectorAll('.card').forEach(card => {
+            const tourId = card.querySelector('.wishlist-btn')?.dataset.id;
+            if (!tourId) return;
+
+            const copy = getTourCopy(tourId);
+            if (!copy.title) return;
+
+            const title = card.querySelector('h3');
+            const description = card.querySelector('.card-body p');
+            const location = card.querySelector('.card-location');
+            const duration = card.querySelector('.card-duration');
+            const image = card.querySelector('img');
+
+            if (title) title.textContent = copy.title;
+            if (description && copy.description) description.textContent = copy.description;
+            if (location && copy.cardLocation) location.textContent = `📍 ${copy.cardLocation}`;
+            if (duration && copy.duration) duration.textContent = copy.duration;
+            if (image && copy.title) image.alt = copy.title;
+        });
+    }
+
+    function updateLocalizedPrices(root = document) {
+        root.querySelectorAll('.price-amount').forEach(element => {
+            const ownerPrice = element.closest('[data-price]')?.dataset.price;
+            const basePrice = Number(element.dataset.priceEur || ownerPrice);
+            if (!Number.isFinite(basePrice)) return;
+
+            element.dataset.priceEur = String(basePrice);
+            element.textContent = formatCurrency(basePrice);
+        });
+
+        root.querySelectorAll('#booking-total-price[data-price-eur]').forEach(element => {
+            const basePrice = Number(element.dataset.priceEur);
+            if (!Number.isFinite(basePrice)) return;
+            element.textContent = formatCurrency(basePrice);
+        });
+    }
+
+    function refreshDatePickers(scope = document) {
+        scope.querySelectorAll('[data-date-picker]').forEach(input => {
+            if (input._flatpickr) input._flatpickr.destroy();
+            input.removeAttribute('data-date-picker-ready');
+        });
+
+        window.initMoodTripDatePickers?.(scope);
+    }
+
+    function applyPreferences(root = document) {
+        document.documentElement.lang = state.language;
+
+        const languageSwitcher = document.getElementById('language-switcher');
+        const currencySwitcher = document.getElementById('currency-switcher');
+        if (languageSwitcher) languageSwitcher.value = state.language;
+        if (currencySwitcher) currencySwitcher.value = state.currency;
+
+        applyTranslations(root);
+        applyTourCards(root);
+        applyGlobalText(root);
+        updateLocalizedPrices(root);
+    }
+
+    function emitChange(detail) {
+        window.dispatchEvent(new CustomEvent('moodtrip:preferences-changed', { detail }));
+    }
+
+    function setLanguage(language) {
+        if (!TRANSLATIONS[language] || language === state.language) return;
+        state.language = language;
+        localStorage.setItem(STORAGE_KEYS.language, language);
+        applyPreferences(document);
+        refreshDatePickers(document);
+        emitChange({ language: state.language, currency: state.currency });
+    }
+
+    function setCurrency(currency) {
+        if (!CURRENCIES[currency] || currency === state.currency) return;
+        state.currency = currency;
+        localStorage.setItem(STORAGE_KEYS.currency, currency);
+        applyPreferences(document);
+        emitChange({ language: state.language, currency: state.currency });
+    }
+
+    function init() {
+        const languageSwitcher = document.getElementById('language-switcher');
+        const currencySwitcher = document.getElementById('currency-switcher');
+
+        languageSwitcher?.addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+        });
+
+        currencySwitcher?.addEventListener('change', (event) => {
+            setCurrency(event.target.value);
+        });
+
+        applyPreferences(document);
+    }
+
+    init();
+
+    return {
+        t,
+        state,
+        formatCurrency,
+        getLocale,
+        getFlatpickrLocale,
+        getTourCopy,
+        applyPreferences,
+        applyGlobalText,
+        updateLocalizedPrices,
+        refreshDatePickers,
+        setLanguage,
+        setCurrency
+    };
+})();
+
+window.MoodTripPreferences = MoodTripPreferences;
+
 /* ─────────────────────────────────────────────
    0. PAGE LOADER
    ───────────────────────────────────────────── */
+(function initDatePickersOnReady() {
+    const initDatePickers = (scope = document) => {
+        if (typeof window.flatpickr !== 'function') return;
+
+        const locale = window.MoodTripPreferences?.getFlatpickrLocale() || window.flatpickr.l10ns?.default;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        scope.querySelectorAll('[data-date-picker]:not([data-date-picker-ready])').forEach(input => {
+            input.setAttribute('data-date-picker-ready', 'true');
+
+            window.flatpickr(input, {
+                locale,
+                altInput: true,
+                altFormat: 'j F Y',
+                dateFormat: 'Y-m-d',
+                minDate: today,
+                disableMobile: true,
+                allowInput: true,
+                monthSelectorType: 'static',
+                nextArrow: '<span aria-hidden="true">→</span>',
+                prevArrow: '<span aria-hidden="true">←</span>',
+                onReady(_selectedDates, _dateStr, instance) {
+                    instance.altInput.placeholder = input.placeholder || window.MoodTripPreferences?.t('booking.chooseDate') || 'Selectează data';
+                    instance.altInput.classList.add('date-picker-input');
+                }
+            });
+        });
+    };
+
+    window.initMoodTripDatePickers = initDatePickers;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => initDatePickers(), { once: true });
+    } else {
+        initDatePickers();
+    }
+})();
+
 (function initPageLoader() {
     const loader = document.getElementById('page-loader');
     if (!loader) return;
-    window.addEventListener('load', () => {
-        setTimeout(() => loader.classList.add('hidden'), 400);
-    });
+
+    let forceHideTimer = 0;
+
+    const hideLoader = () => {
+        if (loader.classList.contains('hidden')) return;
+        loader.classList.add('hidden');
+
+        if (forceHideTimer) {
+            window.clearTimeout(forceHideTimer);
+            forceHideTimer = 0;
+        }
+    };
+
+    const scheduleHide = () => window.requestAnimationFrame(hideLoader);
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scheduleHide, { once: true });
+    } else {
+        scheduleHide();
+    }
+
+    window.addEventListener('load', hideLoader, { once: true });
+    forceHideTimer = window.setTimeout(hideLoader, 1800);
 })();
 
 /* ─────────────────────────────────────────────
@@ -166,141 +1046,35 @@
     const params = new URLSearchParams(window.location.search);
     const id     = params.get('id');
     const tour   = TOURS[id] || TOURS.default;
-
-    // Update page title
-    document.title = 'MoodTrip — ' + tour.title;
-
-    // Hero
-    const heroImg = document.getElementById('tour-hero-img');
-    if (heroImg) { heroImg.src = tour.image; heroImg.alt = tour.title; }
-
-    const heroContent = document.getElementById('tour-hero-content');
-    if (heroContent) {
-        heroContent.innerHTML = `
-            <h1>${tour.title}</h1>
-            <div class="tour-hero-meta">
-                <span>📍 ${tour.location}</span>
-                <span>🕐 ${tour.duration}</span>
-                <span>👥 ${tour.group}</span>
-                <span>★ ${tour.rating} / 5</span>
-            </div>`;
-    }
-
-    // Main content
     const main = document.getElementById('tour-main');
-    if (main) {
-        // Description
-        const descBlock = _block('Descriere', `<p>${tour.description.join('</p><p>')}</p>`);
-
-        // Gallery
-        let galleryHTML = '';
-        if (tour.gallery && tour.gallery.length) {
-            galleryHTML = `<div class="gallery-grid">${tour.gallery.map((src, i) =>
-                `<div class="gallery-thumb" data-src="${src}" data-index="${i}">
-                    <img src="${src}" alt="Foto ${i+1}" loading="lazy">
-                </div>`
-            ).join('')}</div>`;
-        }
-        const galleryBlock = tour.gallery.length ? _block('Galerie Foto', galleryHTML) : '';
-
-        // Includes
-        const inclHTML = tour.includes.map(i => `<li>${i}</li>`).join('');
-        const inclBlock = _block('Ce include', `<ul>${inclHTML}</ul>`);
-
-        // Itinerary
-        const iterHTML = tour.itinerary.map(d =>
-            `<p><strong>${d.day}:</strong> ${d.text}</p>`
-        ).join('');
-        const iterBlock = _block('Itinerar', iterHTML);
-
-        // Reviews
-        let reviewsHTML = '<div class="reviews-list">';
-        if (tour.reviews.length) {
-            reviewsHTML += tour.reviews.map(r =>
-                `<div class="review-item">
-                    <img src="${r.avatar}" alt="${r.name}">
-                    <div class="review-content">
-                        <strong>${r.name}</strong>
-                        <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
-                        <p>${r.text}</p>
-                    </div>
-                </div>`
-            ).join('');
-        } else {
-            reviewsHTML += '<p>Fii primul care lasă o recenzie!</p>';
-        }
-        reviewsHTML += '</div>';
-        const reviewsBlock = _block('Recenzii', reviewsHTML);
-
-        main.innerHTML = descBlock + galleryBlock + inclBlock + iterBlock + reviewsBlock;
-    }
-
-    // Booking card
     const bookingCard = document.getElementById('tour-booking-card');
-    if (bookingCard) {
-        bookingCard.innerHTML = `
-            <h3>Rezervă excursia</h3>
-            <div class="booking-price">
-                <div class="card-price">
-                    <span class="price-from">de la</span>
-                    <span class="price-amount">€ ${tour.price}</span>
-                    <span class="price-per">/ persoană</span>
-                </div>
-            </div>
-            <div class="booking-info">
-                <div class="booking-info-item"><span>Durată</span><span>${tour.duration}</span></div>
-                <div class="booking-info-item"><span>Grup</span><span>${tour.group}</span></div>
-                <div class="booking-info-item"><span>Locație</span><span>${tour.location}</span></div>
-                <div class="booking-info-item"><span>Rating</span><span>★ ${tour.rating} / 5</span></div>
-            </div>
-            <form class="booking-form" id="booking-form">
-                <div>
-                    <label>Data plecării</label>
-                    <input type="date" id="booking-date" required>
-                </div>
-                <div>
-                    <label>Nr. persoane</label>
-                    <input type="number" id="booking-persons" min="1" max="20" value="1">
-                </div>
-            </form>
-            <div class="booking-total">
-                <span>Total estimat</span>
-                <strong id="booking-total-price">€ ${tour.price}</strong>
-            </div>
-            <a href="login.php" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Rezervă acum</a>
-            <p style="text-align:center;font-size:0.8rem;color:var(--gray-400);margin-top:0.8rem;">Trebuie să fii autentificat pentru a rezerva.</p>`;
 
-        // Live price calculator
-        const personsInput = bookingCard.querySelector('#booking-persons');
-        const totalEl      = bookingCard.querySelector('#booking-total-price');
-        if (personsInput && totalEl && tour.price > 0) {
-            personsInput.addEventListener('input', () => {
-                const n = Math.max(1, parseInt(personsInput.value) || 1);
-                totalEl.textContent = '€ ' + (tour.price * n).toLocaleString('ro-RO');
-            });
-        }
-    }
-
-    // Lightbox for gallery
-    (function initLightbox() {
+    const initLightbox = () => {
         const thumbs = document.querySelectorAll('.gallery-thumb');
+        const existing = document.querySelector('.lightbox');
+        if (existing) existing.remove();
         if (!thumbs.length) return;
+
+        if (window.__moodTripLightboxKeyHandler) {
+            document.removeEventListener('keydown', window.__moodTripLightboxKeyHandler);
+            window.__moodTripLightboxKeyHandler = null;
+        }
 
         const lb = document.createElement('div');
         lb.className = 'lightbox';
         lb.innerHTML = `
-            <button class="lightbox-close" aria-label="Închide">✕</button>
-            <button class="lightbox-prev" aria-label="Anterior">‹</button>
-            <img src="" alt="Foto">
-            <button class="lightbox-next" aria-label="Următor">›</button>`;
+            <button class="lightbox-close" aria-label="${window.MoodTripPreferences.t('tour.lightboxClose')}">✕</button>
+            <button class="lightbox-prev" aria-label="${window.MoodTripPreferences.t('tour.lightboxPrev')}">‹</button>
+            <img src="" alt="${window.MoodTripPreferences.t('tour.photoAlt')}">
+            <button class="lightbox-next" aria-label="${window.MoodTripPreferences.t('tour.lightboxNext')}">›</button>`;
         document.body.appendChild(lb);
 
-        const lbImg   = lb.querySelector('img');
+        const lbImg = lb.querySelector('img');
         const sources = tour.gallery;
-        let current   = 0;
+        let current = 0;
 
-        const openLb = (i) => {
-            current = i;
+        const openLb = (index) => {
+            current = index;
             lbImg.src = sources[current];
             lb.classList.add('open');
             document.body.style.overflow = 'hidden';
@@ -309,21 +1083,153 @@
             lb.classList.remove('open');
             document.body.style.overflow = '';
         };
-        const prev = () => { current = (current - 1 + sources.length) % sources.length; lbImg.src = sources[current]; };
-        const next = () => { current = (current + 1) % sources.length; lbImg.src = sources[current]; };
+        const prev = () => {
+            current = (current - 1 + sources.length) % sources.length;
+            lbImg.src = sources[current];
+        };
+        const next = () => {
+            current = (current + 1) % sources.length;
+            lbImg.src = sources[current];
+        };
 
-        thumbs.forEach((t, i) => t.addEventListener('click', () => openLb(i)));
+        thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => openLb(index)));
         lb.querySelector('.lightbox-close').addEventListener('click', closeLb);
         lb.querySelector('.lightbox-prev').addEventListener('click', prev);
         lb.querySelector('.lightbox-next').addEventListener('click', next);
-        lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
-        document.addEventListener('keydown', (e) => {
+        lb.addEventListener('click', (event) => { if (event.target === lb) closeLb(); });
+        window.__moodTripLightboxKeyHandler = (event) => {
             if (!lb.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLb();
-            if (e.key === 'ArrowLeft') prev();
-            if (e.key === 'ArrowRight') next();
-        });
-    })();
+            if (event.key === 'Escape') closeLb();
+            if (event.key === 'ArrowLeft') prev();
+            if (event.key === 'ArrowRight') next();
+        };
+
+        document.addEventListener('keydown', window.__moodTripLightboxKeyHandler);
+    };
+
+    const renderTour = () => {
+        const tourCopy = window.MoodTripPreferences.getTourCopy(id, tour);
+        const savedDate = bookingCard?.querySelector('#booking-date')?.value || '';
+        const savedPersons = bookingCard?.querySelector('#booking-persons')?.value || '1';
+
+        document.title = 'MoodTrip — ' + tourCopy.title;
+
+        const heroImg = document.getElementById('tour-hero-img');
+        if (heroImg) {
+            heroImg.src = tour.image;
+            heroImg.alt = tourCopy.title;
+        }
+
+        const heroContent = document.getElementById('tour-hero-content');
+        if (heroContent) {
+            heroContent.innerHTML = `
+                <h1>${tourCopy.title}</h1>
+                <div class="tour-hero-meta">
+                    <span>📍 ${tourCopy.detailLocation}</span>
+                    <span>🕐 ${tourCopy.duration}</span>
+                    <span>👥 ${tourCopy.group}</span>
+                    <span>★ ${tour.rating} / 5</span>
+                </div>`;
+        }
+
+        if (main) {
+            const descBlock = _block(window.MoodTripPreferences.t('tour.descriptionTitle'), `<p>${tour.description.join('</p><p>')}</p>`);
+
+            let galleryHTML = '';
+            if (tour.gallery && tour.gallery.length) {
+                galleryHTML = `<div class="gallery-grid">${tour.gallery.map((src, index) =>
+                    `<div class="gallery-thumb" data-src="${src}" data-index="${index}">
+                        <img src="${src}" alt="${window.MoodTripPreferences.t('tour.photoAlt')} ${index + 1}" loading="lazy">
+                    </div>`
+                ).join('')}</div>`;
+            }
+
+            const galleryBlock = tour.gallery.length ? _block(window.MoodTripPreferences.t('tour.galleryTitle'), galleryHTML) : '';
+            const inclBlock = _block(window.MoodTripPreferences.t('tour.includesTitle'), `<ul>${tour.includes.map(item => `<li>${item}</li>`).join('')}</ul>`);
+            const iterBlock = _block(
+                window.MoodTripPreferences.t('tour.itineraryTitle'),
+                tour.itinerary.map(day => `<p><strong>${day.day}:</strong> ${day.text}</p>`).join('')
+            );
+
+            let reviewsHTML = '<div class="reviews-list">';
+            if (tour.reviews.length) {
+                reviewsHTML += tour.reviews.map(review =>
+                    `<div class="review-item">
+                        <img src="${review.avatar}" alt="${review.name}">
+                        <div class="review-content">
+                            <strong>${review.name}</strong>
+                            <div class="review-stars">${'★'.repeat(review.stars)}${'☆'.repeat(5 - review.stars)}</div>
+                            <p>${review.text}</p>
+                        </div>
+                    </div>`
+                ).join('');
+            } else {
+                reviewsHTML += `<p>${window.MoodTripPreferences.t('tour.firstReview')}</p>`;
+            }
+            reviewsHTML += '</div>';
+
+            const reviewsBlock = _block(window.MoodTripPreferences.t('tour.reviewsTitle'), reviewsHTML);
+            main.innerHTML = descBlock + galleryBlock + inclBlock + iterBlock + reviewsBlock;
+        }
+
+        if (bookingCard) {
+            bookingCard.innerHTML = `
+                <h3>${window.MoodTripPreferences.t('booking.bookTrip')}</h3>
+                <div class="booking-price">
+                    <div class="card-price">
+                        <span class="price-from">${window.MoodTripPreferences.t('price.from')}</span>
+                        <span class="price-amount" data-price-eur="${tour.price}"></span>
+                        <span class="price-per">${window.MoodTripPreferences.t('price.perPerson')}</span>
+                    </div>
+                </div>
+                <div class="booking-info">
+                    <div class="booking-info-item"><span>${window.MoodTripPreferences.t('booking.duration')}</span><span>${tourCopy.duration}</span></div>
+                    <div class="booking-info-item"><span>${window.MoodTripPreferences.t('booking.group')}</span><span>${tourCopy.group}</span></div>
+                    <div class="booking-info-item"><span>${window.MoodTripPreferences.t('booking.location')}</span><span>${tourCopy.detailLocation}</span></div>
+                    <div class="booking-info-item"><span>${window.MoodTripPreferences.t('booking.rating')}</span><span>★ ${tour.rating} / 5</span></div>
+                </div>
+                <form class="booking-form" id="booking-form">
+                    <div>
+                        <label>${window.MoodTripPreferences.t('booking.departureDate')}</label>
+                        <input type="text" id="booking-date" data-date-picker placeholder="${window.MoodTripPreferences.t('booking.chooseDate')}" autocomplete="off" required>
+                    </div>
+                    <div>
+                        <label>${window.MoodTripPreferences.t('booking.people')}</label>
+                        <input type="number" id="booking-persons" min="1" max="20" value="${savedPersons}">
+                    </div>
+                </form>
+                <div class="booking-total">
+                    <span>${window.MoodTripPreferences.t('booking.total')}</span>
+                    <strong id="booking-total-price" data-price-eur="${tour.price * Math.max(1, parseInt(savedPersons, 10) || 1)}"></strong>
+                </div>
+                <a href="login.php" class="btn btn-primary" style="width:100%;text-align:center;display:block;">${window.MoodTripPreferences.t('common.bookNow')}</a>
+                <p style="text-align:center;font-size:0.8rem;color:var(--gray-400);margin-top:0.8rem;">${window.MoodTripPreferences.t('booking.loginRequired')}</p>`;
+
+            const personsInput = bookingCard.querySelector('#booking-persons');
+            const dateInput = bookingCard.querySelector('#booking-date');
+            const totalEl = bookingCard.querySelector('#booking-total-price');
+
+            if (dateInput) dateInput.value = savedDate;
+
+            const syncBookingPrice = () => {
+                if (!personsInput || !totalEl) return;
+                const persons = Math.max(1, parseInt(personsInput.value, 10) || 1);
+                totalEl.dataset.priceEur = String(tour.price * persons);
+                totalEl.textContent = window.MoodTripPreferences.formatCurrency(tour.price * persons);
+            };
+
+            window.MoodTripPreferences.refreshDatePickers(bookingCard);
+            window.MoodTripPreferences.applyGlobalText(bookingCard);
+            window.MoodTripPreferences.updateLocalizedPrices(bookingCard);
+            syncBookingPrice();
+            personsInput?.addEventListener('input', syncBookingPrice);
+        }
+
+        initLightbox();
+    };
+
+    renderTour();
+    window.addEventListener('moodtrip:preferences-changed', renderTour);
 
     function _block(title, html) {
         return `<div class="tour-content-block"><h2>${title}</h2>${html}</div>`;
@@ -340,7 +1246,8 @@
         const active = saved.includes(String(id));
         btn.classList.toggle('active', active);
         btn.innerHTML = active ? '♥' : '♡';
-        btn.title = active ? 'Elimină din favorite' : 'Salvează în favorite';
+        btn.title = window.MoodTripPreferences.t(active ? 'wishlist.remove' : 'wishlist.save');
+        btn.setAttribute('aria-label', btn.title);
     }
 
     document.querySelectorAll('.wishlist-btn').forEach(btn => {
@@ -353,14 +1260,18 @@
             const idx = saved.indexOf(String(id));
             if (idx === -1) {
                 saved.push(String(id));
-                showToast('Adăugat la favorite!', 'success');
+                showToast(window.MoodTripPreferences.t('wishlist.saved'), 'success');
             } else {
                 saved.splice(idx, 1);
-                showToast('Eliminat din favorite.', 'info');
+                showToast(window.MoodTripPreferences.t('wishlist.removed'), 'info');
             }
             localStorage.setItem('moodtrip_wishlist', JSON.stringify(saved));
             updateBtn(btn, id);
         });
+    });
+
+    window.addEventListener('moodtrip:preferences-changed', () => {
+        document.querySelectorAll('.wishlist-btn').forEach(btn => updateBtn(btn, btn.dataset.id));
     });
 })();
 
@@ -375,11 +1286,11 @@
         const input = form.querySelector('input[type="email"]');
         if (!input || !input.value.trim()) return;
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) {
-            showToast('Email invalid. Verifică adresa.', 'error');
+            showToast(window.MoodTripPreferences.t('newsletter.invalidEmail'), 'error');
             return;
         }
         input.value = '';
-        showToast('Abonat cu succes! Bun venit în familia MoodTrip.', 'success');
+        showToast(window.MoodTripPreferences.t('newsletter.success'), 'success');
     });
 })();
 
@@ -422,15 +1333,15 @@ const showOk    = showFieldOk;
         const email = form.querySelector('#email');
         const pass  = form.querySelector('#password');
 
-        if (!email.value.trim()) { showFieldError(email, 'Introdu adresa de email.'); valid = false; }
-        else if (!isValidEmail(email.value.trim())) { showFieldError(email, 'Email invalid. Ex: ion@email.com'); valid = false; }
+        if (!email.value.trim()) { showFieldError(email, window.MoodTripPreferences.t('form.emailRequired')); valid = false; }
+        else if (!isValidEmail(email.value.trim())) { showFieldError(email, window.MoodTripPreferences.t('form.emailExample')); valid = false; }
         else showFieldOk(email);
 
-        if (!pass.value) { showFieldError(pass, 'Introdu parola.'); valid = false; }
-        else if (pass.value.length < 6) { showFieldError(pass, 'Parola trebuie să aibă minim 6 caractere.'); valid = false; }
+        if (!pass.value) { showFieldError(pass, window.MoodTripPreferences.t('form.passwordRequired')); valid = false; }
+        else if (pass.value.length < 6) { showFieldError(pass, window.MoodTripPreferences.t('form.passwordMinLogin')); valid = false; }
         else showFieldOk(pass);
 
-        if (valid) showFormSuccess(form, 'Autentificare reușită! Redirecționăm...');
+        if (valid) showFormSuccess(form, window.MoodTripPreferences.t('form.loginSuccess'));
     });
 })();
 
@@ -448,29 +1359,29 @@ const showOk    = showFieldOk;
         const confirm = form.querySelector('#confirm-password');
 
         if (!nameInput.value.trim() || nameInput.value.trim().length < 3) {
-            showFieldError(nameInput, 'Numele trebuie să aibă minim 3 caractere.'); valid = false;
+            showFieldError(nameInput, window.MoodTripPreferences.t('form.nameMin')); valid = false;
         } else showFieldOk(nameInput);
 
-        if (!email.value.trim()) { showFieldError(email, 'Introdu adresa de email.'); valid = false; }
-        else if (!isValidEmail(email.value.trim())) { showFieldError(email, 'Email invalid.'); valid = false; }
+        if (!email.value.trim()) { showFieldError(email, window.MoodTripPreferences.t('form.emailRequired')); valid = false; }
+        else if (!isValidEmail(email.value.trim())) { showFieldError(email, window.MoodTripPreferences.t('form.emailInvalid')); valid = false; }
         else showFieldOk(email);
 
         if (!pass.value || pass.value.length < 8) {
-            showFieldError(pass, 'Parola trebuie să aibă minim 8 caractere.'); valid = false;
+            showFieldError(pass, window.MoodTripPreferences.t('form.passwordMinRegister')); valid = false;
         } else showFieldOk(pass);
 
         if (!confirm.value || confirm.value !== pass.value) {
-            showFieldError(confirm, 'Parolele nu se potrivesc.'); valid = false;
+            showFieldError(confirm, window.MoodTripPreferences.t('form.passwordMismatch')); valid = false;
         } else showFieldOk(confirm);
 
-        if (valid) showFormSuccess(form, 'Cont creat cu succes! Redirecționăm...');
+        if (valid) showFormSuccess(form, window.MoodTripPreferences.t('form.registerSuccess'));
     });
 
     const confirm2 = form.querySelector('#confirm-password');
     const pass2    = form.querySelector('#password');
     if (confirm2 && pass2) {
         confirm2.addEventListener('input', () => {
-            if (confirm2.value && confirm2.value !== pass2.value) showFieldError(confirm2, 'Parolele nu se potrivesc.');
+            if (confirm2.value && confirm2.value !== pass2.value) showFieldError(confirm2, window.MoodTripPreferences.t('form.passwordMismatch'));
             else if (confirm2.value === pass2.value && confirm2.value) showFieldOk(confirm2);
         });
     }
@@ -488,23 +1399,23 @@ const showOk    = showFieldOk;
         const subject = form.querySelector('#subject');
         const message = form.querySelector('#message');
 
-        if (!name.value.trim()) { showFieldError(name, 'Introdu numele tău.'); valid = false; }
+        if (!name.value.trim()) { showFieldError(name, window.MoodTripPreferences.t('form.contactName')); valid = false; }
         else showFieldOk(name);
 
-        if (!email.value.trim()) { showFieldError(email, 'Introdu adresa de email.'); valid = false; }
-        else if (!isValidEmail(email.value.trim())) { showFieldError(email, 'Email invalid.'); valid = false; }
+        if (!email.value.trim()) { showFieldError(email, window.MoodTripPreferences.t('form.emailRequired')); valid = false; }
+        else if (!isValidEmail(email.value.trim())) { showFieldError(email, window.MoodTripPreferences.t('form.emailInvalid')); valid = false; }
         else showFieldOk(email);
 
-        if (!subject.value.trim()) { showFieldError(subject, 'Introdu subiectul mesajului.'); valid = false; }
+        if (!subject.value.trim()) { showFieldError(subject, window.MoodTripPreferences.t('form.contactSubject')); valid = false; }
         else showFieldOk(subject);
 
         if (!message.value.trim() || message.value.trim().length < 10) {
-            showFieldError(message, 'Mesajul trebuie să aibă minim 10 caractere.'); valid = false;
+            showFieldError(message, window.MoodTripPreferences.t('form.contactMessage')); valid = false;
         } else showFieldOk(message);
 
         if (valid) {
-            showFormSuccess(form, '✓ Mesajul a fost trimis! Te vom contacta în curând.');
-            showToast('Mesaj trimis cu succes!', 'success');
+            showFormSuccess(form, window.MoodTripPreferences.t('form.contactSuccess'));
+            showToast(window.MoodTripPreferences.t('form.contactToast'), 'success');
         }
     });
 })();
@@ -533,7 +1444,10 @@ function showFormSuccess(form, message) {
             const isHidden = input.type === 'password';
             input.type = isHidden ? 'text' : 'password';
             btn.innerHTML = isHidden ? '&#128064;' : '&#128065;';
+            btn.setAttribute('aria-label', window.MoodTripPreferences.t(isHidden ? 'auth.hidePassword' : 'auth.showPassword'));
         });
+
+        btn.setAttribute('aria-label', window.MoodTripPreferences.t('auth.showPassword'));
     });
 })();
 
@@ -564,7 +1478,7 @@ function showToast(message, type = 'info') {
 (function initBackToTop() {
     const btn = document.createElement('button');
     btn.id = 'back-to-top';
-    btn.setAttribute('aria-label', 'Înapoi sus');
+    btn.setAttribute('aria-label', window.MoodTripPreferences.t('common.backToTop'));
     btn.innerHTML = '↑';
     document.body.appendChild(btn);
     window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 400), { passive: true });

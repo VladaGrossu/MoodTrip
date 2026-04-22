@@ -8,21 +8,21 @@ include 'includes/header.php';
         <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80');"></div>
         <div class="page-hero-overlay"></div>
         <div class="page-hero-content">
-            <span class="section-badge">Cine suntem</span>
-            <h1>Despre MoodTrip</h1>
-            <p>Pasionati de calatorii, dedicati experientelor autentice</p>
+            <span class="section-badge" data-i18n="about.heroBadge">Cine suntem</span>
+            <h1 data-i18n="about.heroTitle">Despre MoodTrip</h1>
+            <p data-i18n="about.heroText">Pasionati de calatorii, dedicati experientelor autentice</p>
         </div>
     </section>
 
     <section class="about-section">
         <div class="about-content">
             <div class="about-text">
-                <span class="section-badge">Cine suntem</span>
-                <h2>Povestea noastra</h2>
+                <span class="section-badge" data-i18n="about.heroBadge">Cine suntem</span>
+                <h2 data-i18n="about.storyTitle">Povestea noastra</h2>
                 <p><strong>MoodTrip</strong> este o agentie de turism fondata in 2020 cu misiunea de a face lumea accesibila tuturor. Organizam excursii pe toate continentele &mdash; de la plajele tropicale din Bali, la templele din Tokyo, safari in Kenya si orasele istorice ale Europei.</p>
                 <p>Echipa noastra de ghizi internationali organizeaza excursii personalizate pentru grupuri mici, cupluri si familii. Fiecare tur este gandit sa ofere o experienta autentica &mdash; nu doar vizite turistice, ci povesti, degustari, traditii si amintiri de neuitat.</p>
                 <p>Credem ca fiecare calatorie trebuie sa fie perfecta. De aceea, lucram cu cei mai buni parteneri locali, selectam hoteluri cu grija si oferim servicii premium la preturi accesibile.</p>
-                <a href="tours.php" class="btn btn-primary" style="margin-top:1.5rem;display:inline-flex;">Descopera excursiile noastre</a>
+                <a href="tours.php" class="btn btn-primary" data-i18n="about.storyCta" style="margin-top:1.5rem;display:inline-flex;">Descopera excursiile noastre</a>
             </div>
             <div class="about-stats">
                 <div class="stat">
@@ -69,8 +69,8 @@ include 'includes/header.php';
         </div>
 
         <div class="about-team">
-            <span class="section-badge">Oamenii nostri</span>
-            <h2>Echipa noastra</h2>
+            <span class="section-badge" data-i18n="about.teamBadge">Oamenii nostri</span>
+            <h2 data-i18n="about.teamTitle">Echipa noastra</h2>
             <div class="team-cards">
                 <div class="team-card reveal">
                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&q=80" alt="Ion Popescu">

@@ -17,9 +17,10 @@ if (!isset($pageTitle))   $pageTitle   = '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MoodTrip<?php echo $pageTitle ? ' &mdash; ' . htmlspecialchars($pageTitle) : ' — Discover Your Next Adventure'; ?></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body<?php echo $bodyClass ? ' class="' . htmlspecialchars($bodyClass) . '"' : ''; ?>>
+<body<?php echo $bodyClass ? ' class="' . htmlspecialchars($bodyClass) . '"' : ''; ?><?php echo $currentPage ? ' data-page="' . htmlspecialchars($currentPage) . '"' : ''; ?>>
     <!-- Custom Cursor -->
     <div id="cursor-dot"></div>
     <div id="cursor-ring"></div>
@@ -46,16 +47,34 @@ if (!isset($pageTitle))   $pageTitle   = '';
                 MoodTrip
             </a>
         </div>
+        <div class="nav-controls" aria-label="Site preferences">
+            <div class="nav-preference">
+                <span class="nav-preference-label" data-i18n="control.language">Limbă</span>
+                <select id="language-switcher" class="nav-select" aria-label="Limbă" data-i18n-aria-label="control.language">
+                    <option value="ro" data-i18n="language.ro">Română</option>
+                    <option value="ru" data-i18n="language.ru">Русский</option>
+                    <option value="en" data-i18n="language.en">English</option>
+                </select>
+            </div>
+            <div class="nav-preference">
+                <span class="nav-preference-label" data-i18n="control.currency">Valută</span>
+                <select id="currency-switcher" class="nav-select" aria-label="Valută" data-i18n-aria-label="control.currency">
+                    <option value="mdl" data-i18n="currency.mdl">MDL</option>
+                    <option value="ron" data-i18n="currency.ron">RON</option>
+                    <option value="eur" data-i18n="currency.eur">EUR</option>
+                </select>
+            </div>
+        </div>
         <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
-        <label for="menu-toggle" class="hamburger" aria-label="Meniu">
+        <label for="menu-toggle" class="hamburger" aria-label="Meniu" data-i18n-aria-label="nav.menu">
             <span></span><span></span><span></span>
         </label>
         <ul class="nav-links">
-            <li><a href="index.php"<?php echo $currentPage === 'home' ? ' class="active"' : ''; ?>>Acasă</a></li>
-            <li><a href="tours.php"<?php echo ($currentPage === 'tours' || $currentPage === 'tour-details') ? ' class="active"' : ''; ?>>Excursii</a></li>
-            <li><a href="about.php"<?php echo $currentPage === 'about' ? ' class="active"' : ''; ?>>Despre noi</a></li>
-            <li><a href="contact.php"<?php echo $currentPage === 'contact' ? ' class="active"' : ''; ?>>Contact</a></li>
-            <li><a href="login.php" class="nav-login<?php echo $currentPage === 'login' ? ' active' : ''; ?>">Login</a></li>
-            <li><a href="register.php" class="btn btn-nav<?php echo $currentPage === 'register' ? ' active' : ''; ?>">Înregistrare</a></li>
+            <li><a href="index.php" data-i18n="nav.home"<?php echo $currentPage === 'home' ? ' class="active"' : ''; ?>>Acasă</a></li>
+            <li><a href="tours.php" data-i18n="nav.tours"<?php echo ($currentPage === 'tours' || $currentPage === 'tour-details') ? ' class="active"' : ''; ?>>Excursii</a></li>
+            <li><a href="about.php" data-i18n="nav.about"<?php echo $currentPage === 'about' ? ' class="active"' : ''; ?>>Despre noi</a></li>
+            <li><a href="contact.php" data-i18n="nav.contact"<?php echo $currentPage === 'contact' ? ' class="active"' : ''; ?>>Contact</a></li>
+            <li><a href="login.php" data-i18n="nav.login" class="nav-login<?php echo $currentPage === 'login' ? ' active' : ''; ?>">Login</a></li>
+            <li><a href="register.php" data-i18n="nav.register" class="btn btn-nav<?php echo $currentPage === 'register' ? ' active' : ''; ?>">Înregistrare</a></li>
         </ul>
     </nav>

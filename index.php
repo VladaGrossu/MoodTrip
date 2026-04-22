@@ -11,39 +11,39 @@ include 'includes/header.php';
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
-            <span class="hero-badge">✦ Experiențe de Neuitat</span>
-            <h1>Descoperă <em>frumusețea</em><br>lumii cu MoodTrip</h1>
-            <p>Excursii premium pe toate continentele. Plaje tropicale, orașe istorice, aventuri și cultură pură.</p>
+            <span class="hero-badge" data-i18n="home.heroBadge">✦ Experiențe de Neuitat</span>
+            <h1 data-i18n="home.heroTitle" data-i18n-html="true">Descoperă <em>frumusețea</em><br>lumii cu MoodTrip</h1>
+            <p data-i18n="home.heroText">Excursii premium pe toate continentele. Plaje tropicale, orașe istorice, aventuri și cultură pură.</p>
             <div class="hero-cta">
-                <a href="tours.php" class="btn btn-primary">Explorează Excursii</a>
-                <a href="about.php" class="btn btn-ghost">Află mai mult</a>
+                <a href="tours.php" class="btn btn-primary" data-i18n="common.exploreTours">Explorează Excursii</a>
+                <a href="about.php" class="btn btn-ghost" data-i18n="common.learnMore">Află mai mult</a>
             </div>
         </div>
 
         <div class="hero-glass-card">
             <form class="glass-search" id="hero-search-form">
                 <div class="search-field">
-                    <label>Destinație</label>
-                    <input type="text" id="hero-dest" placeholder="Paris, Bali, Tokyo..." autocomplete="off">
+                    <label data-i18n="home.destinationLabel">Destinație</label>
+                    <input type="text" id="hero-dest" data-i18n-placeholder="home.destinationPlaceholder" placeholder="Paris, Bali, Tokyo..." autocomplete="off">
                 </div>
                 <div class="search-field">
-                    <label>Data plecării</label>
-                    <input type="date" id="hero-date">
+                    <label data-i18n="home.departureLabel">Data plecării</label>
+                    <input type="text" id="hero-date" data-date-picker data-i18n-placeholder="booking.chooseDate" placeholder="Alege data" autocomplete="off">
                 </div>
                 <div class="search-field">
-                    <label>Călători</label>
+                    <label data-i18n="home.travelersLabel">Călători</label>
                     <select id="hero-travelers">
-                        <option value="1">1 persoană</option>
-                        <option value="2">2 persoane</option>
-                        <option value="3">3+ persoane</option>
+                        <option value="1" data-i18n="home.travelers.one">1 persoană</option>
+                        <option value="2" data-i18n="home.travelers.two">2 persoane</option>
+                        <option value="3" data-i18n="home.travelers.group">3+ persoane</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-primary search-btn">Caută</button>
+                <button type="submit" class="btn btn-primary search-btn" data-i18n="common.search">Caută</button>
             </form>
         </div>
 
         <div class="hero-scroll-indicator">
-            <span>Scroll</span>
+            <span data-i18n="home.scroll">Scroll</span>
             <div class="scroll-line"></div>
         </div>
     </section>
@@ -76,14 +76,14 @@ include 'includes/header.php';
     <!-- Popular Tours -->
     <section class="popular-tours">
         <div class="section-header">
-            <span class="section-badge">Alegerile noastre</span>
-            <h2>Excursii Populare</h2>
-            <p>Cele mai apreciate destinații de clienții noștri</p>
+            <span class="section-badge" data-i18n="home.popularBadge">Alegerile noastre</span>
+            <h2 data-i18n="home.popularTitle">Excursii Populare</h2>
+            <p data-i18n="home.popularText">Cele mai apreciate destinații de clienții noștri</p>
         </div>
 
         <div class="cards">
 
-            <div class="card">
+            <div class="card" data-price="450">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
                     <span class="card-badge">⭐ 4.9</span>
@@ -108,7 +108,7 @@ include 'includes/header.php';
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-price="780">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
                     <span class="card-badge">⭐ 5.0</span>
@@ -133,7 +133,7 @@ include 'includes/header.php';
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-price="920">
                 <div class="card-img-wrapper">
                     <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo">
                     <span class="card-badge">⭐ 4.8</span>
@@ -161,7 +161,7 @@ include 'includes/header.php';
         </div>
 
         <div class="section-cta">
-            <a href="tours.php" class="btn btn-outline">Vezi toate excursiile →</a>
+            <a href="tours.php" class="btn btn-outline" data-i18n="common.seeAllTours">Vezi toate excursiile →</a>
         </div>
     </section>
 
@@ -170,9 +170,9 @@ include 'includes/header.php';
         <div class="features-bg"></div>
         <div class="features-content">
             <div class="section-header light">
-                <span class="section-badge">De ce MoodTrip?</span>
-                <h2>Călătorii cu suflet</h2>
-                <p>Oferim mai mult decât o simplă excursie — o experiență completă</p>
+                <span class="section-badge" data-i18n="home.featuresBadge">De ce MoodTrip?</span>
+                <h2 data-i18n="home.featuresTitle">Călătorii cu suflet</h2>
+                <p data-i18n="home.featuresText">Oferim mai mult decât o simplă excursie — o experiență completă</p>
             </div>
             <div class="features-grid">
                 <div class="feature-card">
@@ -205,25 +205,25 @@ include 'includes/header.php';
             <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="Alpii Elvețieni">
         </div>
         <div class="highlight-text">
-            <span class="section-badge">Destinația lunii</span>
-            <h2>Alpii Elvețieni</h2>
-            <p>Peisaje de vis, aer pur de munte și sate fermecătoare. Descoperiți Elveția acum cu un pachet exclusiv MoodTrip.</p>
+            <span class="section-badge" data-i18n="home.highlightBadge">Destinația lunii</span>
+            <h2 data-i18n="home.highlightTitle">Alpii Elvețieni</h2>
+            <p data-i18n="home.highlightText">Peisaje de vis, aer pur de munte și sate fermecătoare. Descoperiți Elveția acum cu un pachet exclusiv MoodTrip.</p>
             <ul class="highlight-list">
-                <li>✓ Cazare de lux 5 stele</li>
-                <li>✓ Transfer privat inclus</li>
-                <li>✓ Ghid personal dedicat</li>
-                <li>✓ Asigurare de călătorie</li>
+                <li data-i18n="home.highlightItem1">✓ Cazare de lux 5 stele</li>
+                <li data-i18n="home.highlightItem2">✓ Transfer privat inclus</li>
+                <li data-i18n="home.highlightItem3">✓ Ghid personal dedicat</li>
+                <li data-i18n="home.highlightItem4">✓ Asigurare de călătorie</li>
             </ul>
-            <a href="tours.php" class="btn btn-primary">Rezervă acum</a>
+            <a href="tours.php" class="btn btn-primary" data-i18n="common.bookNow">Rezervă acum</a>
         </div>
     </section>
 
     <!-- Testimonials -->
     <section class="testimonials-section">
         <div class="section-header" style="margin-bottom:3rem;">
-            <span class="section-badge">Ce spun clienții</span>
-            <h2>Povești reale de călătorie</h2>
-            <p>Mii de oameni au ales MoodTrip. Iată ce spun ei.</p>
+            <span class="section-badge" data-i18n="home.testimonialsBadge">Ce spun clienții</span>
+            <h2 data-i18n="home.testimonialsTitle">Povești reale de călătorie</h2>
+            <p data-i18n="home.testimonialsText">Mii de oameni au ales MoodTrip. Iată ce spun ei.</p>
         </div>
         <div class="testimonials-grid">
             <div class="testimonial-card">
@@ -274,11 +274,11 @@ include 'includes/header.php';
     <!-- Newsletter -->
     <section class="newsletter-section">
         <div class="newsletter-content">
-            <h2>Inspirație în inbox-ul tău</h2>
-            <p>Abonează-te și primești oferte exclusive, ghiduri de călătorie și inspirație săptămânală.</p>
+            <h2 data-i18n="home.newsletterTitle">Inspirație în inbox-ul tău</h2>
+            <p data-i18n="home.newsletterText">Abonează-te și primești oferte exclusive, ghiduri de călătorie și inspirație săptămânală.</p>
             <form class="newsletter-form" onsubmit="return false;">
-                <input type="email" placeholder="adresa@email.com" aria-label="Adresă email">
-                <button type="submit" class="btn btn-primary">Abonare</button>
+                <input type="email" data-i18n-placeholder="home.newsletterPlaceholder" placeholder="adresa@email.com" aria-label="Adresă email">
+                <button type="submit" class="btn btn-primary" data-i18n="common.subscribe">Abonare</button>
             </form>
         </div>
     </section>
