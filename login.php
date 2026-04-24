@@ -1,7 +1,55 @@
 <?php
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
+
+if (isLoggedIn()) {
+    header('Location: index.php');
+    exit;
+}
+
 $pageTitle     = 'Login';
 $currentPage   = 'login';
 $minimalFooter = true;
+
+$errors = [];
+$email = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($email === '') {
+        $errors[] = 'Introdu adresa de email.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Email invalid.';
+    }
+
+    if ($password === '') {
+        $errors[] = 'Introdu parola.';
+    }
+
+    if (!$errors) {
+        $stmt = $pdo->prepare('SELECT id, name, email, password, role FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch();
+
+        if (!$user || !password_verify($password, $user['password'])) {
+            $errors[] = 'Email sau parola incorecta.';
+        } else {
+            session_regenerate_id(true);
+            $_SESSION['user'] = [
+                'id' => (int) $user['id'],
+                'name' => $user['name'],
+                'email' => $user['email'],
+                'role' => $user['role'],
+            ];
+
+            header('Location: index.php');
+            exit;
+        }
+    }
+}
+
 include 'includes/header.php';
 ?>
 
@@ -20,10 +68,17 @@ include 'includes/header.php';
             <div class="auth-form">
                 <h1 data-i18n="login.title">Bun venit!</h1>
                 <p data-i18n="login.text">Intra in contul tau pentru a rezerva excursii.</p>
-                <form id="login-form" action="#" method="POST" novalidate>
+<?php if ($errors): ?>
+                <div class="form-alert form-alert-error">
+                    <?php foreach ($errors as $error): ?>
+                        <p><?php echo htmlspecialchars($error); ?></p>
+                    <?php endforeach; ?>
+                </div>
+<?php endif; ?>
+                <form id="login-form" action="login.php" method="POST" data-server-auth novalidate>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="ion@email.com" required autocomplete="email">
+                        <input type="email" id="email" name="email" placeholder="ion@email.com" value="<?php echo htmlspecialchars($email); ?>" required autocomplete="email">
                     </div>
                     <div class="form-group">
                         <label for="password" data-i18n="login.password">Parola</label>

@@ -1341,7 +1341,14 @@ const showOk    = showFieldOk;
         else if (pass.value.length < 6) { showFieldError(pass, window.MoodTripPreferences.t('form.passwordMinLogin')); valid = false; }
         else showFieldOk(pass);
 
-        if (valid) showFormSuccess(form, window.MoodTripPreferences.t('form.loginSuccess'));
+        if (valid) {
+            if (form.hasAttribute('data-server-auth')) {
+                form.submit();
+                return;
+            }
+
+            showFormSuccess(form, window.MoodTripPreferences.t('form.loginSuccess'));
+        }
     });
 })();
 
@@ -1374,7 +1381,14 @@ const showOk    = showFieldOk;
             showFieldError(confirm, window.MoodTripPreferences.t('form.passwordMismatch')); valid = false;
         } else showFieldOk(confirm);
 
-        if (valid) showFormSuccess(form, window.MoodTripPreferences.t('form.registerSuccess'));
+        if (valid) {
+            if (form.hasAttribute('data-server-auth')) {
+                form.submit();
+                return;
+            }
+
+            showFormSuccess(form, window.MoodTripPreferences.t('form.registerSuccess'));
+        }
     });
 
     const confirm2 = form.querySelector('#confirm-password');

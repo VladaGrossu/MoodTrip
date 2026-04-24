@@ -1,7 +1,76 @@
 <?php
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
+
+if (isLoggedIn()) {
+    header('Location: index.php');
+    exit;
+}
+
 $pageTitle     = 'Inregistrare';
 $currentPage   = 'register';
 $minimalFooter = true;
+
+$errors = [];
+$success = '';
+$name = '';
+$email = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirmPassword = $_POST['confirm_password'] ?? '';
+    $termsAccepted = isset($_POST['terms']);
+
+    if (mb_strlen($name) < 3) {
+        $errors[] = 'Numele trebuie sa aiba minim 3 caractere.';
+    }
+
+    if ($email === '') {
+        $errors[] = 'Introdu adresa de email.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Email invalid.';
+    }
+
+    if (strlen($password) < 8) {
+        $errors[] = 'Parola trebuie sa aiba minim 8 caractere.';
+    }
+
+    if ($password !== $confirmPassword) {
+        $errors[] = 'Parolele nu se potrivesc.';
+    }
+
+    if (!$termsAccepted) {
+        $errors[] = 'Trebuie sa accepti termenii si politica de confidentialitate.';
+    }
+
+    if (!$errors) {
+        $stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute(['email' => $email]);
+
+        if ($stmt->fetch()) {
+            $errors[] = 'Exista deja un cont cu acest email.';
+        }
+    }
+
+    if (!$errors) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO users (name, email, password, role) VALUES (:name, :email, :password, :role)'
+        );
+        $stmt->execute([
+            'name' => $name,
+            'email' => $email,
+            'password' => password_hash($password, PASSWORD_DEFAULT),
+            'role' => 'user',
+        ]);
+
+        $success = 'Cont creat cu succes. Te poti autentifica acum.';
+        $name = '';
+        $email = '';
+    }
+}
+
 include 'includes/header.php';
 ?>
 
@@ -20,14 +89,27 @@ include 'includes/header.php';
             <div class="auth-form">
                 <h1 data-i18n="register.title">Creeaza cont</h1>
                 <p data-i18n="register.text">Inregistreaza-te pentru a putea rezerva excursii.</p>
-                <form id="register-form" action="#" method="POST" novalidate>
+<?php if ($errors): ?>
+                <div class="form-alert form-alert-error">
+                    <?php foreach ($errors as $error): ?>
+                        <p><?php echo htmlspecialchars($error); ?></p>
+                    <?php endforeach; ?>
+                </div>
+<?php endif; ?>
+<?php if ($success): ?>
+                <div class="form-alert form-alert-success">
+                    <p><?php echo htmlspecialchars($success); ?></p>
+                    <p><a href="login.php">Mergi la login</a></p>
+                </div>
+<?php endif; ?>
+                <form id="register-form" action="register.php" method="POST" data-server-auth novalidate>
                     <div class="form-group">
                         <label for="name" data-i18n="register.name">Nume complet</label>
-                        <input type="text" id="name" name="name" placeholder="Ion Popescu" required autocomplete="name">
+                        <input type="text" id="name" name="name" placeholder="Ion Popescu" value="<?php echo htmlspecialchars($name); ?>" required autocomplete="name">
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="ion@email.com" required autocomplete="email">
+                        <input type="email" id="email" name="email" placeholder="ion@email.com" value="<?php echo htmlspecialchars($email); ?>" required autocomplete="email">
                     </div>
                     <div class="form-group">
                         <label for="password" data-i18n="register.password">Parola</label>

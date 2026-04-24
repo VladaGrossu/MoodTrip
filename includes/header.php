@@ -7,9 +7,13 @@
  *   $currentPage – 'home'|'tours'|'tour-details'|'about'|'contact'|'login'|'register'
  *   $bodyClass   – clasă pe <body> (default: 'inner-page'; '' pt homepage)
  */
+require_once __DIR__ . '/auth.php';
+
 if (!isset($currentPage)) $currentPage = '';
 if (!isset($bodyClass))   $bodyClass   = '';
 if (!isset($pageTitle))   $pageTitle   = '';
+
+$loggedUser = currentUser();
 ?>
 <!DOCTYPE html>
 <html lang="ro">
@@ -74,7 +78,12 @@ if (!isset($pageTitle))   $pageTitle   = '';
             <li><a href="tours.php" data-i18n="nav.tours"<?php echo ($currentPage === 'tours' || $currentPage === 'tour-details') ? ' class="active"' : ''; ?>>Excursii</a></li>
             <li><a href="about.php" data-i18n="nav.about"<?php echo $currentPage === 'about' ? ' class="active"' : ''; ?>>Despre noi</a></li>
             <li><a href="contact.php" data-i18n="nav.contact"<?php echo $currentPage === 'contact' ? ' class="active"' : ''; ?>>Contact</a></li>
+<?php if ($loggedUser): ?>
+            <li><span class="nav-user">Salut, <?php echo htmlspecialchars($loggedUser['name']); ?></span></li>
+            <li><a href="logout.php" class="btn btn-nav">Logout</a></li>
+<?php else: ?>
             <li><a href="login.php" data-i18n="nav.login" class="nav-login<?php echo $currentPage === 'login' ? ' active' : ''; ?>">Login</a></li>
             <li><a href="register.php" data-i18n="nav.register" class="btn btn-nav<?php echo $currentPage === 'register' ? ' active' : ''; ?>">Înregistrare</a></li>
+<?php endif; ?>
         </ul>
     </nav>
