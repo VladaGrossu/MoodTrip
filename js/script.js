@@ -74,6 +74,7 @@ const MoodTripPreferences = (() => {
             'booking.people': 'Nr. persoane',
             'booking.total': 'Total estimat',
             'booking.loginRequired': 'Trebuie să fii autentificat pentru a rezerva.',
+            'booking.created': 'Rezervarea a fost salvata.',
             'wishlist.saved': 'Adăugat la favorite!',
             'wishlist.removed': 'Eliminat din favorite.',
             'wishlist.save': 'Salvează în favorite',
@@ -89,6 +90,7 @@ const MoodTripPreferences = (() => {
             'form.loginSuccess': 'Autentificare reușită! Redirecționăm...',
             'form.nameMin': 'Numele trebuie să aibă minim 3 caractere.',
             'form.passwordMismatch': 'Parolele nu se potrivesc.',
+            'form.termsRequired': 'Trebuie să accepți termenii și politica de confidențialitate.',
             'form.registerSuccess': 'Cont creat cu succes! Redirecționăm...',
             'form.contactName': 'Introdu numele tău.',
             'form.contactSubject': 'Introdu subiectul mesajului.',
@@ -159,6 +161,7 @@ const MoodTripPreferences = (() => {
             'booking.people': 'Кол-во человек',
             'booking.total': 'Итого',
             'booking.loginRequired': 'Для бронирования нужно войти в аккаунт.',
+            'booking.created': 'Бронирование сохранено.',
             'wishlist.saved': 'Добавлено в избранное!',
             'wishlist.removed': 'Удалено из избранного.',
             'wishlist.save': 'Сохранить в избранное',
@@ -174,6 +177,7 @@ const MoodTripPreferences = (() => {
             'form.loginSuccess': 'Вход выполнен. Перенаправляем...',
             'form.nameMin': 'Имя должно содержать минимум 3 символа.',
             'form.passwordMismatch': 'Пароли не совпадают.',
+            'form.termsRequired': 'Нужно принять условия и политику конфиденциальности.',
             'form.registerSuccess': 'Аккаунт создан. Перенаправляем...',
             'form.contactName': 'Введите ваше имя.',
             'form.contactSubject': 'Введите тему сообщения.',
@@ -244,6 +248,7 @@ const MoodTripPreferences = (() => {
             'booking.people': 'Travelers',
             'booking.total': 'Estimated total',
             'booking.loginRequired': 'You need to be logged in to book.',
+            'booking.created': 'Booking saved.',
             'wishlist.saved': 'Added to wishlist!',
             'wishlist.removed': 'Removed from wishlist.',
             'wishlist.save': 'Save to wishlist',
@@ -259,6 +264,7 @@ const MoodTripPreferences = (() => {
             'form.loginSuccess': 'Login successful. Redirecting...',
             'form.nameMin': 'Name must be at least 3 characters long.',
             'form.passwordMismatch': 'Passwords do not match.',
+            'form.termsRequired': 'You need to accept the terms and privacy policy.',
             'form.registerSuccess': 'Account created successfully. Redirecting...',
             'form.contactName': 'Enter your name.',
             'form.contactSubject': 'Enter the message subject.',
@@ -298,8 +304,12 @@ const MoodTripPreferences = (() => {
             'home.travelers.group': '3+ persoane',
             'home.scroll': 'Scroll',
             'home.popularBadge': 'Alegerile noastre',
-            'home.popularTitle': 'Excursii Populare',
+            'home.popularTitle': 'Excursii',
             'home.popularText': 'Cele mai apreciate destinații de clienții noștri',
+            'home.globeRecommended': 'Recomandate',
+            'home.globeSelected': 'Excursie selectată',
+            'home.globeTitle': 'Alege un loc pe planetă',
+            'home.globeText': 'Rotește planeta pentru inspirație sau apasă pe un punct ca să vezi excursia potrivită.',
             'home.featuresBadge': 'De ce MoodTrip?',
             'home.featuresTitle': 'Călătorii cu suflet',
             'home.featuresText': 'Oferim mai mult decât o simplă excursie — o experiență completă',
@@ -390,8 +400,12 @@ const MoodTripPreferences = (() => {
             'home.travelers.group': '3+ человека',
             'home.scroll': 'Листать',
             'home.popularBadge': 'Наш выбор',
-            'home.popularTitle': 'Популярные туры',
+            'home.popularTitle': 'Туры',
             'home.popularText': 'Самые любимые направления наших клиентов',
+            'home.globeRecommended': 'Рекомендуемые',
+            'home.globeSelected': 'Выбранный тур',
+            'home.globeTitle': 'Выберите место на планете',
+            'home.globeText': 'Поверните планету для вдохновения или нажмите на точку, чтобы увидеть подходящий тур.',
             'home.featuresBadge': 'Почему MoodTrip?',
             'home.featuresTitle': 'Путешествия с душой',
             'home.featuresText': 'Мы предлагаем больше, чем просто поездку — полноценный опыт',
@@ -482,8 +496,12 @@ const MoodTripPreferences = (() => {
             'home.travelers.group': '3+ travelers',
             'home.scroll': 'Scroll',
             'home.popularBadge': 'Our picks',
-            'home.popularTitle': 'Popular Tours',
+            'home.popularTitle': 'Tours',
             'home.popularText': 'The destinations our clients love most',
+            'home.globeRecommended': 'Recommended',
+            'home.globeSelected': 'Selected tour',
+            'home.globeTitle': 'Choose a place on the planet',
+            'home.globeText': 'Rotate the planet for inspiration or click a point to see the matching tour.',
             'home.featuresBadge': 'Why MoodTrip?',
             'home.featuresTitle': 'Travel with soul',
             'home.featuresText': 'We offer more than a tour — we deliver a complete experience',
@@ -895,6 +913,17 @@ window.MoodTripPreferences = MoodTripPreferences;
 })();
 
 /* ─────────────────────────────────────────────
+   0b. IMAGE LOADING HINTS
+   ───────────────────────────────────────────── */
+(function initImageLoadingHints() {
+    document.querySelectorAll('img').forEach(img => {
+        const isPriorityImage = img.closest('.hero, .page-hero, .tour-hero, .auth-split-img');
+        if (!isPriorityImage && !img.hasAttribute('loading')) img.loading = 'lazy';
+        if (!img.hasAttribute('decoding')) img.decoding = 'async';
+    });
+})();
+
+/* ─────────────────────────────────────────────
    1. HAMBURGER MENU — nav backdrop
    ───────────────────────────────────────────── */
 (function initHamburger() {
@@ -909,6 +938,7 @@ window.MoodTripPreferences = MoodTripPreferences;
     const closeMenu = () => {
         toggle.checked = false;
         backdrop.classList.remove('visible');
+        document.body.classList.remove('nav-open');
     };
 
     document.querySelectorAll('.nav-links a').forEach(link => {
@@ -917,9 +947,13 @@ window.MoodTripPreferences = MoodTripPreferences;
 
     toggle.addEventListener('change', () => {
         backdrop.classList.toggle('visible', toggle.checked);
+        document.body.classList.toggle('nav-open', toggle.checked);
     });
 
     backdrop.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.checked) closeMenu();
+    });
 })();
 
 /* ─────────────────────────────────────────────
@@ -964,7 +998,121 @@ window.MoodTripPreferences = MoodTripPreferences;
 })();
 
 /* ─────────────────────────────────────────────
-   4. TOURS PAGE — search + filter tabs + sort
+   4. HOME TOURS GLOBE
+   ───────────────────────────────────────────── */
+(function initToursGlobe() {
+    const shell = document.getElementById('tours-globe');
+    const globe = document.getElementById('travel-globe');
+    const list = document.getElementById('globe-recommendations');
+    const kicker = document.getElementById('globe-panel-kicker');
+    const title = document.getElementById('globe-panel-title');
+    const text = document.getElementById('globe-panel-text');
+    const link = document.getElementById('globe-panel-link');
+    if (!shell || !globe || !list || typeof TOURS === 'undefined') return;
+
+    const recommendedIds = ['1', '2', '3'];
+    let selectedId = '';
+    let rotation = 0;
+    let dragStartX = 0;
+    let startRotation = 0;
+    let isDragging = false;
+
+    const getTour = (id) => TOURS[id] || TOURS.default;
+
+    const renderRecommendations = (ids = recommendedIds) => {
+        list.innerHTML = '';
+        ids.forEach(id => {
+            const tour = getTour(id);
+            const copy = window.MoodTripPreferences.getTourCopy(id, tour);
+            const item = document.createElement('a');
+            item.className = 'globe-rec-card';
+            item.href = `tour-details.php?id=${encodeURIComponent(id)}`;
+
+            const img = document.createElement('img');
+            img.src = tour.image;
+            img.alt = copy.title || tour.title;
+            img.loading = 'lazy';
+
+            const body = document.createElement('span');
+            const name = document.createElement('strong');
+            name.textContent = copy.title || tour.title;
+            const meta = document.createElement('span');
+            meta.textContent = `${copy.cardLocation || tour.location} · ${window.MoodTripPreferences.formatCurrency(tour.price)}`;
+
+            body.append(name, meta);
+            item.append(img, body);
+            list.appendChild(item);
+        });
+    };
+
+    const showRecommendations = () => {
+        selectedId = '';
+        shell.classList.remove('has-selected-tour');
+        globe.querySelectorAll('.globe-pin').forEach(pin => pin.classList.remove('active'));
+        if (kicker) kicker.textContent = window.MoodTripPreferences.t('home.globeRecommended');
+        if (title) title.textContent = window.MoodTripPreferences.t('home.globeTitle');
+        if (text) text.textContent = window.MoodTripPreferences.t('home.globeText');
+        if (link) {
+            link.href = 'tours.php';
+            link.textContent = window.MoodTripPreferences.t('common.seeAllTours');
+        }
+        renderRecommendations(recommendedIds);
+    };
+
+    const showTour = (id) => {
+        const tour = getTour(id);
+        const copy = window.MoodTripPreferences.getTourCopy(id, tour);
+        selectedId = id;
+        shell.classList.add('has-selected-tour');
+        globe.querySelectorAll('.globe-pin').forEach(pin => {
+            pin.classList.toggle('active', pin.dataset.tourId === id);
+        });
+        if (kicker) kicker.textContent = window.MoodTripPreferences.t('home.globeSelected');
+        if (title) title.textContent = copy.title || tour.title;
+        if (text) text.textContent = copy.description || tour.description?.[0] || '';
+        if (link) {
+            link.href = `tour-details.php?id=${encodeURIComponent(id)}`;
+            link.textContent = window.MoodTripPreferences.t('common.details');
+        }
+        renderRecommendations([id]);
+    };
+
+    globe.querySelectorAll('.globe-pin').forEach(pin => {
+        pin.addEventListener('click', (event) => {
+            event.stopPropagation();
+            showTour(pin.dataset.tourId);
+        });
+    });
+
+    globe.addEventListener('pointerdown', (event) => {
+        isDragging = true;
+        dragStartX = event.clientX;
+        startRotation = rotation;
+        globe.setPointerCapture?.(event.pointerId);
+    });
+
+    globe.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        rotation = startRotation + ((event.clientX - dragStartX) * 0.35);
+        globe.style.setProperty('--drag-rotate', `${rotation}deg`);
+    });
+
+    const stopDragging = () => {
+        isDragging = false;
+    };
+
+    globe.addEventListener('pointerup', stopDragging);
+    globe.addEventListener('pointercancel', stopDragging);
+    window.addEventListener('moodtrip:preferences-changed', () => {
+        if (selectedId) showTour(selectedId);
+        else showRecommendations();
+    });
+
+    showRecommendations();
+})();
+
+/* ─────────────────────────────────────────────
+   5. TOURS PAGE — search + filter tabs + sort
    ───────────────────────────────────────────── */
 (function initToursPage() {
     const grid = document.getElementById('tours-grid');
@@ -1000,6 +1148,7 @@ window.MoodTripPreferences = MoodTripPreferences;
 
             const show = matchesFilter && matchesSearch;
             card.style.display = show ? '' : 'none';
+            card.classList.toggle('is-filtered-out', !show);
             if (show) visible++;
         });
 
@@ -1019,6 +1168,7 @@ window.MoodTripPreferences = MoodTripPreferences;
         });
 
         visibleCards.forEach(card => grid.appendChild(card));
+        window.refreshMoodTripReveals?.(grid);
     }
 
     filterTabs.forEach(tab => {
@@ -1173,6 +1323,13 @@ window.MoodTripPreferences = MoodTripPreferences;
         }
 
         if (bookingCard) {
+            const isLoggedIn = !!window.MOODTRIP_AUTH?.loggedIn;
+            const tourId = id || '0';
+            const description = Array.isArray(tour.description) ? tour.description.join(' ') : '';
+            const bookingAction = isLoggedIn
+                ? `<button type="submit" class="btn btn-primary" style="width:100%;text-align:center;display:block;">${window.MoodTripPreferences.t('common.bookNow')}</button>`
+                : `<a href="login.php" class="btn btn-primary" style="width:100%;text-align:center;display:block;">${window.MoodTripPreferences.t('common.bookNow')}</a>
+                   <p style="text-align:center;font-size:0.8rem;color:var(--gray-400);margin-top:0.8rem;">${window.MoodTripPreferences.t('booking.loginRequired')}</p>`;
             bookingCard.innerHTML = `
                 <h3>${window.MoodTripPreferences.t('booking.bookTrip')}</h3>
                 <div class="booking-price">
@@ -1188,22 +1345,29 @@ window.MoodTripPreferences = MoodTripPreferences;
                     <div class="booking-info-item"><span>${window.MoodTripPreferences.t('booking.location')}</span><span>${tourCopy.detailLocation}</span></div>
                     <div class="booking-info-item"><span>${window.MoodTripPreferences.t('booking.rating')}</span><span>★ ${tour.rating} / 5</span></div>
                 </div>
-                <form class="booking-form" id="booking-form">
+                <form class="booking-form" id="booking-form" method="POST" action="tour-details.php?id=${encodeURIComponent(tourId)}">
+                    <input type="hidden" name="booking_action" value="create">
+                    <input type="hidden" name="tour_id" value="${tourId}">
+                    <input type="hidden" name="tour_title" value="${escapeAttr(tourCopy.title || tour.title)}">
+                    <input type="hidden" name="tour_description" value="${escapeAttr(description)}">
+                    <input type="hidden" name="tour_price" value="${tour.price}">
+                    <input type="hidden" name="tour_duration" value="${escapeAttr(tourCopy.duration || tour.duration)}">
+                    <input type="hidden" name="tour_location" value="${escapeAttr(tourCopy.detailLocation || tour.location)}">
+                    <input type="hidden" name="tour_image" value="${escapeAttr(tour.image)}">
                     <div>
                         <label>${window.MoodTripPreferences.t('booking.departureDate')}</label>
-                        <input type="text" id="booking-date" data-date-picker placeholder="${window.MoodTripPreferences.t('booking.chooseDate')}" autocomplete="off" required>
+                        <input type="text" id="booking-date" name="booking_date" data-date-picker placeholder="${window.MoodTripPreferences.t('booking.chooseDate')}" autocomplete="off" required>
                     </div>
                     <div>
                         <label>${window.MoodTripPreferences.t('booking.people')}</label>
-                        <input type="number" id="booking-persons" min="1" max="20" value="${savedPersons}">
+                        <input type="number" id="booking-persons" name="num_people" min="1" max="20" value="${savedPersons}">
                     </div>
-                </form>
-                <div class="booking-total">
+                    <div class="booking-total">
                     <span>${window.MoodTripPreferences.t('booking.total')}</span>
                     <strong id="booking-total-price" data-price-eur="${tour.price * Math.max(1, parseInt(savedPersons, 10) || 1)}"></strong>
-                </div>
-                <a href="login.php" class="btn btn-primary" style="width:100%;text-align:center;display:block;">${window.MoodTripPreferences.t('common.bookNow')}</a>
-                <p style="text-align:center;font-size:0.8rem;color:var(--gray-400);margin-top:0.8rem;">${window.MoodTripPreferences.t('booking.loginRequired')}</p>`;
+                    </div>
+                    ${bookingAction}
+                </form>`;
 
             const personsInput = bookingCard.querySelector('#booking-persons');
             const dateInput = bookingCard.querySelector('#booking-date');
@@ -1223,6 +1387,15 @@ window.MoodTripPreferences = MoodTripPreferences;
             window.MoodTripPreferences.updateLocalizedPrices(bookingCard);
             syncBookingPrice();
             personsInput?.addEventListener('input', syncBookingPrice);
+
+            const form = bookingCard.querySelector('#booking-form');
+            form?.addEventListener('submit', (event) => {
+                if (!isLoggedIn) return;
+                if (!dateInput?.value.trim()) {
+                    event.preventDefault();
+                    showToast(window.MoodTripPreferences.t('booking.chooseDate'), 'error');
+                }
+            });
         }
 
         initLightbox();
@@ -1233,6 +1406,18 @@ window.MoodTripPreferences = MoodTripPreferences;
 
     function _block(title, html) {
         return `<div class="tour-content-block"><h2>${title}</h2>${html}</div>`;
+    }
+
+    function escapeAttr(value) {
+        return String(value ?? '')
+            .replaceAll('&', '&amp;')
+            .replaceAll('"', '&quot;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;');
+    }
+
+    if (window.MOODTRIP_BOOKING?.error) {
+        showToast(window.MOODTRIP_BOOKING.error, 'error');
     }
 })();
 
@@ -1364,6 +1549,7 @@ const showOk    = showFieldOk;
         const email   = form.querySelector('#email');
         const pass    = form.querySelector('#password');
         const confirm = form.querySelector('#confirm-password');
+        const terms   = form.querySelector('#terms');
 
         if (!nameInput.value.trim() || nameInput.value.trim().length < 3) {
             showFieldError(nameInput, window.MoodTripPreferences.t('form.nameMin')); valid = false;
@@ -1380,6 +1566,13 @@ const showOk    = showFieldOk;
         if (!confirm.value || confirm.value !== pass.value) {
             showFieldError(confirm, window.MoodTripPreferences.t('form.passwordMismatch')); valid = false;
         } else showFieldOk(confirm);
+
+        if (terms && !terms.checked) {
+            showFieldError(terms, window.MoodTripPreferences.t('form.termsRequired'));
+            valid = false;
+        } else if (terms) {
+            showFieldOk(terms);
+        }
 
         if (valid) {
             if (form.hasAttribute('data-server-auth')) {
@@ -1442,7 +1635,7 @@ function showFormSuccess(form, message) {
     div.textContent = message;
     form.parentNode.insertBefore(div, form);
     form.reset();
-    form.querySelectorAll('input, textarea').forEach(el => el.classList.remove('input-ok', 'input-error'));
+    form.querySelectorAll('input, textarea, select').forEach(el => clearFieldError(el));
     setTimeout(() => div.remove(), 5000);
 }
 
@@ -1503,7 +1696,54 @@ function showToast(message, type = 'info') {
    11. SCROLL FADE-IN ANIMATIONS (replaced by Motion.dev — section 14)
    ───────────────────────────────────────────── */
 (function initScrollAnimations() {
-    // Disabled: Motion.dev handles all scroll/inView animations now (section 14)
+    const selectors = [
+        '.section-header',
+        '.card',
+        '.feature-card',
+        '.highlight-img',
+        '.highlight-text',
+        '.testimonial-card',
+        '.newsletter-content',
+        '.about-text',
+        '.about-stats',
+        '.team-card',
+        '.contact-info',
+        '.contact-form',
+        '.tour-content-block',
+        '.tour-booking-card'
+    ];
+
+    const markRevealTargets = (root = document) => {
+        root.querySelectorAll(selectors.join(',')).forEach(element => {
+            if (!element.classList.contains('is-visible')) {
+                element.classList.add('reveal-on-scroll');
+            }
+        });
+    };
+
+    markRevealTargets();
+
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal-on-scroll').forEach(element => element.classList.add('is-visible'));
+        window.refreshMoodTripReveals = markRevealTargets;
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    const observe = (root = document) => {
+        markRevealTargets(root);
+        root.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach(element => observer.observe(element));
+    };
+
+    observe();
+    window.refreshMoodTripReveals = observe;
 })();
 
 /* ─────────────────────────────────────────────

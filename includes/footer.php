@@ -8,6 +8,7 @@
  */
 if (!isset($minimalFooter)) $minimalFooter = false;
 if (!isset($extraScripts))  $extraScripts  = [];
+if (!isset($extraModuleScripts)) $extraModuleScripts = [];
 ?>
 
     <!-- Footer -->
@@ -40,8 +41,13 @@ if (!isset($extraScripts))  $extraScripts  = [];
             <div class="footer-links-group">
                 <h4 data-i18n="footer.account">Cont</h4>
                 <ul>
+<?php if (function_exists('isLoggedIn') && isLoggedIn()): ?>
+                    <li><a href="profile.php">Profil</a></li>
+                    <li><a href="logout.php">Logout</a></li>
+<?php else: ?>
                     <li><a href="login.php" data-i18n="footer.account.login">Login</a></li>
                     <li><a href="register.php" data-i18n="footer.account.register">Înregistrare</a></li>
+<?php endif; ?>
                 </ul>
             </div>
         </div>
@@ -64,5 +70,8 @@ if (!isset($extraScripts))  $extraScripts  = [];
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/motion@12.37.0/dist/motion.js"></script>
     <script src="js/script.js"></script>
+<?php foreach ($extraModuleScripts as $script): ?>
+    <script type="module" src="<?php echo htmlspecialchars($script); ?>"></script>
+<?php endforeach; ?>
 </body>
 </html>

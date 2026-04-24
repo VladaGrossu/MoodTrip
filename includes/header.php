@@ -4,7 +4,7 @@
  *
  * Variabile așteptate (setate înainte de include):
  *   $pageTitle   – sufixul titlului (ex. 'Excursii')
- *   $currentPage – 'home'|'tours'|'tour-details'|'about'|'contact'|'login'|'register'
+ *   $currentPage – 'home'|'tours'|'tour-details'|'about'|'contact'|'login'|'register'|'profile'
  *   $bodyClass   – clasă pe <body> (default: 'inner-page'; '' pt homepage)
  */
 require_once __DIR__ . '/auth.php';
@@ -21,6 +21,10 @@ $loggedUser = currentUser();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MoodTrip<?php echo $pageTitle ? ' &mdash; ' . htmlspecialchars($pageTitle) : ' — Discover Your Next Adventure'; ?></title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -79,7 +83,7 @@ $loggedUser = currentUser();
             <li><a href="about.php" data-i18n="nav.about"<?php echo $currentPage === 'about' ? ' class="active"' : ''; ?>>Despre noi</a></li>
             <li><a href="contact.php" data-i18n="nav.contact"<?php echo $currentPage === 'contact' ? ' class="active"' : ''; ?>>Contact</a></li>
 <?php if ($loggedUser): ?>
-            <li><span class="nav-user">Salut, <?php echo htmlspecialchars($loggedUser['name']); ?></span></li>
+            <li><a href="profile.php" class="nav-user<?php echo $currentPage === 'profile' ? ' active' : ''; ?>">Salut, <?php echo htmlspecialchars($loggedUser['name']); ?></a></li>
             <li><a href="logout.php" class="btn btn-nav">Logout</a></li>
 <?php else: ?>
             <li><a href="login.php" data-i18n="nav.login" class="nav-login<?php echo $currentPage === 'login' ? ' active' : ''; ?>">Login</a></li>
