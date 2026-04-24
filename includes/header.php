@@ -4,14 +4,16 @@
  *
  * Variabile așteptate (setate înainte de include):
  *   $pageTitle   – sufixul titlului (ex. 'Excursii')
- *   $currentPage – 'home'|'tours'|'tour-details'|'about'|'contact'|'login'|'register'|'profile'
+ *   $currentPage – 'home'|'tours'|'tour-details'|'about'|'contact'|'login'|'register'|'profile'|'admin'
  *   $bodyClass   – clasă pe <body> (default: 'inner-page'; '' pt homepage)
+ *   $basePath    – prefix pentru linkuri când pagina este într-un subfolder (ex. '../')
  */
 require_once __DIR__ . '/auth.php';
 
 if (!isset($currentPage)) $currentPage = '';
 if (!isset($bodyClass))   $bodyClass   = '';
 if (!isset($pageTitle))   $pageTitle   = '';
+if (!isset($basePath))    $basePath    = '';
 
 $loggedUser = currentUser();
 ?>
@@ -26,7 +28,7 @@ $loggedUser = currentUser();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($basePath); ?>css/style.css">
 </head>
 <body<?php echo $bodyClass ? ' class="' . htmlspecialchars($bodyClass) . '"' : ''; ?><?php echo $currentPage ? ' data-page="' . htmlspecialchars($currentPage) . '"' : ''; ?>>
     <!-- Custom Cursor -->
@@ -50,7 +52,7 @@ $loggedUser = currentUser();
     <!-- Navbar -->
     <nav id="navbar">
         <div class="logo">
-            <a href="index.php">
+            <a href="<?php echo htmlspecialchars($basePath); ?>index.php">
                 <span class="logo-icon">◈</span>
                 MoodTrip
             </a>
@@ -78,16 +80,19 @@ $loggedUser = currentUser();
             <span></span><span></span><span></span>
         </label>
         <ul class="nav-links">
-            <li><a href="index.php" data-i18n="nav.home"<?php echo $currentPage === 'home' ? ' class="active"' : ''; ?>>Acasă</a></li>
-            <li><a href="tours.php" data-i18n="nav.tours"<?php echo ($currentPage === 'tours' || $currentPage === 'tour-details') ? ' class="active"' : ''; ?>>Excursii</a></li>
-            <li><a href="about.php" data-i18n="nav.about"<?php echo $currentPage === 'about' ? ' class="active"' : ''; ?>>Despre noi</a></li>
-            <li><a href="contact.php" data-i18n="nav.contact"<?php echo $currentPage === 'contact' ? ' class="active"' : ''; ?>>Contact</a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>index.php" data-i18n="nav.home"<?php echo $currentPage === 'home' ? ' class="active"' : ''; ?>>Acasă</a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>tours.php" data-i18n="nav.tours"<?php echo ($currentPage === 'tours' || $currentPage === 'tour-details') ? ' class="active"' : ''; ?>>Excursii</a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>about.php" data-i18n="nav.about"<?php echo $currentPage === 'about' ? ' class="active"' : ''; ?>>Despre noi</a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>contact.php" data-i18n="nav.contact"<?php echo $currentPage === 'contact' ? ' class="active"' : ''; ?>>Contact</a></li>
 <?php if ($loggedUser): ?>
-            <li><a href="profile.php" class="nav-user<?php echo $currentPage === 'profile' ? ' active' : ''; ?>">Salut, <?php echo htmlspecialchars($loggedUser['name']); ?></a></li>
-            <li><a href="logout.php" class="btn btn-nav">Logout</a></li>
+<?php if (isAdmin()): ?>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>admin/dashboard.php" class="nav-user<?php echo $currentPage === 'admin' ? ' active' : ''; ?>">Admin</a></li>
+<?php endif; ?>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>profile.php" class="nav-user<?php echo $currentPage === 'profile' ? ' active' : ''; ?>">Salut, <?php echo htmlspecialchars($loggedUser['name']); ?></a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>logout.php" class="btn btn-nav">Logout</a></li>
 <?php else: ?>
-            <li><a href="login.php" data-i18n="nav.login" class="nav-login<?php echo $currentPage === 'login' ? ' active' : ''; ?>">Login</a></li>
-            <li><a href="register.php" data-i18n="nav.register" class="btn btn-nav<?php echo $currentPage === 'register' ? ' active' : ''; ?>">Înregistrare</a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>login.php" data-i18n="nav.login" class="nav-login<?php echo $currentPage === 'login' ? ' active' : ''; ?>">Login</a></li>
+            <li><a href="<?php echo htmlspecialchars($basePath); ?>register.php" data-i18n="nav.register" class="btn btn-nav<?php echo $currentPage === 'register' ? ' active' : ''; ?>">Înregistrare</a></li>
 <?php endif; ?>
         </ul>
     </nav>

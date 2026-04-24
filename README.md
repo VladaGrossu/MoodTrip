@@ -30,7 +30,7 @@ Ce s-a adăugat:
 - Counter animation pe statistici
 - Lightbox pentru galeria foto
 - Animații scroll cu Motion.dev (hero parallax, fade-in secțiuni, stagger carduri)
-- Date excursii separate în `js/tours-data.js`
+- Excursiile sunt citite din tabela MySQL `tours`
 
 ## Pas 4 — PHP: conversie + header/footer comun (branch curent)
 

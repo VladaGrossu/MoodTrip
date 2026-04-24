@@ -1599,7 +1599,6 @@ const showOk    = showFieldOk;
     if (!form) return;
 
     form.addEventListener('submit', (e) => {
-        e.preventDefault();
         let valid = true;
         const name    = form.querySelector('#name');
         const email   = form.querySelector('#email');
@@ -1620,9 +1619,8 @@ const showOk    = showFieldOk;
             showFieldError(message, window.MoodTripPreferences.t('form.contactMessage')); valid = false;
         } else showFieldOk(message);
 
-        if (valid) {
-            showFormSuccess(form, window.MoodTripPreferences.t('form.contactSuccess'));
-            showToast(window.MoodTripPreferences.t('form.contactToast'), 'success');
+        if (!valid) {
+            e.preventDefault();
         }
     });
 })();

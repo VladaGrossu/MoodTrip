@@ -1,7 +1,11 @@
 <?php
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/tour-data.php';
+
 $pageTitle   = '';
 $currentPage = 'home';
 $bodyClass   = '';
+$homeTours = moodTripFetchTours($pdo, 8);
 include 'includes/header.php';
 ?>
 
@@ -73,91 +77,29 @@ include 'includes/header.php';
         </div>
     </section>
 
-    <!-- Popular Tours -->
+    <!-- Tours Globe -->
     <section class="popular-tours">
         <div class="section-header">
             <span class="section-badge" data-i18n="home.popularBadge">Alegerile noastre</span>
-            <h2 data-i18n="home.popularTitle">Excursii Populare</h2>
+            <h2 data-i18n="home.popularTitle">Excursii</h2>
             <p data-i18n="home.popularText">Cele mai apreciate destinații de clienții noștri</p>
         </div>
 
-        <div class="cards">
-
-            <div class="card" data-price="450">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
-                    <span class="card-badge">⭐ 4.9</span>
-                    <button class="wishlist-btn" aria-label="Salvează" data-id="1">♡</button>
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card-body">
-                    <div class="card-meta">
-                        <span class="card-location">📍 Franța</span>
-                        <span class="card-duration">7 zile</span>
-                    </div>
-                    <h3>Paris — Orașul Luminilor</h3>
-                    <p>Turnul Eiffel, Louvre, Montmartre — romantism și artă în capitala Franței.</p>
-                    <div class="card-footer">
-                        <div class="card-price">
-                            <span class="price-from">de la</span>
-                            <span class="price-amount">€ 450</span>
-                            <span class="price-per">/ pers.</span>
-                        </div>
-                        <a href="tour-details.php?id=1" class="btn btn-card">Detalii</a>
-                    </div>
+        <div class="tours-globe-shell" id="tours-globe">
+            <div class="tours-globe-stage" aria-label="Hartă interactivă cu excursii">
+                <div class="three-globe" id="three-globe" role="application" aria-label="Rotește planeta sau apasă pe o destinație">
+                    <canvas id="globe-canvas"></canvas>
+                    <div class="globe-pins" id="globe-pins" aria-label="Destinații pe planetă"></div>
                 </div>
             </div>
 
-            <div class="card" data-price="780">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
-                    <span class="card-badge">⭐ 5.0</span>
-                    <button class="wishlist-btn" aria-label="Salvează" data-id="2">♡</button>
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card-body">
-                    <div class="card-meta">
-                        <span class="card-location">📍 Indonezia</span>
-                        <span class="card-duration">10 zile</span>
-                    </div>
-                    <h3>Bali — Insula Zeilor</h3>
-                    <p>Temple sacre, orezării în terase, plaje cu apus spectaculos.</p>
-                    <div class="card-footer">
-                        <div class="card-price">
-                            <span class="price-from">de la</span>
-                            <span class="price-amount">€ 780</span>
-                            <span class="price-per">/ pers.</span>
-                        </div>
-                        <a href="tour-details.php?id=2" class="btn btn-card">Detalii</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" data-price="920">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo">
-                    <span class="card-badge">⭐ 4.8</span>
-                    <button class="wishlist-btn" aria-label="Salvează" data-id="3">♡</button>
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card-body">
-                    <div class="card-meta">
-                        <span class="card-location">📍 Japonia</span>
-                        <span class="card-duration">12 zile</span>
-                    </div>
-                    <h3>Tokyo — Tradiție și Viitor</h3>
-                    <p>Shibuya, temple antice, sushi autentic și tehnologie de ultimă oră.</p>
-                    <div class="card-footer">
-                        <div class="card-price">
-                            <span class="price-from">de la</span>
-                            <span class="price-amount">€ 920</span>
-                            <span class="price-per">/ pers.</span>
-                        </div>
-                        <a href="tour-details.php?id=3" class="btn btn-card">Detalii</a>
-                    </div>
-                </div>
-            </div>
-
+            <aside class="globe-tour-panel" aria-live="polite">
+                <span class="globe-panel-kicker" id="globe-panel-kicker" data-i18n="home.globeRecommended">Recomandate</span>
+                <h3 id="globe-panel-title" data-i18n="home.globeTitle">Alege un loc pe planetă</h3>
+                <p id="globe-panel-text" data-i18n="home.globeText">Rotește planeta pentru inspirație sau apasă pe un punct ca să vezi excursia potrivită.</p>
+                <div class="globe-recommendations" id="globe-recommendations"></div>
+                <a href="tours.php" class="btn btn-card globe-panel-link" id="globe-panel-link" data-i18n="common.seeAllTours">Vezi toate excursiile →</a>
+            </aside>
         </div>
 
         <div class="section-cta">
@@ -283,4 +225,12 @@ include 'includes/header.php';
         </div>
     </section>
 
-<?php include 'includes/footer.php'; ?>
+<?php
+$extraModuleScripts = ['js/globe-three.js'];
+?>
+    <script>
+        window.TOURS = <?php echo json_encode(moodTripToursJsMap($homeTours), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
+    </script>
+<?php
+include 'includes/footer.php';
+?>

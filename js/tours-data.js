@@ -203,3 +203,5 @@ TOURS.default = {
   itinerary: [],
   reviews: [],
 };
+
+window.TOURS = TOURS;

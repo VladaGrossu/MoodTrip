@@ -2384,6 +2384,271 @@ footer {
 }
 
 /* =============================================
+   ADMIN PANEL
+   ============================================= */
+
+.admin-page {
+    background: var(--surface-soft);
+    min-height: 100vh;
+}
+
+.admin-hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8.5rem 8% 2rem;
+}
+
+.admin-hero h1 {
+    color: var(--text-dark);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin: 0.5rem 0;
+}
+
+.admin-hero p {
+    color: var(--gray-600);
+    max-width: 720px;
+    font-weight: 600;
+}
+
+.admin-section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 8% 5rem;
+}
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.admin-tabs a {
+    border: 1px solid var(--line-soft);
+    background: var(--white);
+    color: var(--text-dark);
+    border-radius: 999px;
+    padding: 0.65rem 1rem;
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-tabs a.active,
+.admin-tabs a:hover {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--white);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.admin-stats article,
+.admin-panel,
+.admin-user-card,
+.admin-message {
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-stats article {
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+}
+
+.admin-stats span,
+.admin-table small,
+.admin-user-head p,
+.admin-user-head small,
+.admin-message small {
+    color: var(--gray-500);
+}
+
+.admin-stats strong {
+    display: block;
+    color: var(--text-dark);
+    font-size: 2rem;
+    margin-top: 0.25rem;
+}
+
+.admin-panel {
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.admin-panel-heading,
+.admin-user-head,
+.admin-message {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.admin-panel-heading {
+    margin-bottom: 1.4rem;
+}
+
+.admin-panel-heading h2,
+.admin-user-head h3,
+.admin-message h3 {
+    color: var(--text-dark);
+    margin-top: 0.35rem;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.admin-table th,
+.admin-table td {
+    border-bottom: 1px solid var(--line-soft);
+    padding: 0.9rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.admin-table th {
+    color: var(--gray-500);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.admin-table td {
+    color: var(--text-dark);
+}
+
+.admin-table td strong,
+.admin-table td small {
+    display: block;
+}
+
+.admin-status-form select {
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.7rem;
+    color: var(--text-dark);
+    background: var(--white);
+    font-weight: 700;
+}
+
+.admin-user-list,
+.admin-message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-user-card {
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+}
+
+.admin-role {
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.admin-role-admin {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.admin-role-user {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.admin-user-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.admin-user-stats span,
+.admin-user-empty {
+    background: var(--surface-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    color: var(--gray-600);
+}
+
+.admin-user-stats strong {
+    display: block;
+    color: var(--text-dark);
+    font-size: 1.2rem;
+}
+
+.admin-user-bookings {
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.admin-user-booking {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) 110px 80px 90px 130px;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.admin-user-booking:last-child {
+    border-bottom: 0;
+}
+
+.admin-user-booking strong,
+.admin-user-booking span {
+    display: block;
+}
+
+.admin-user-booking span:not(.booking-status) {
+    color: var(--gray-500);
+    font-size: 0.86rem;
+}
+
+.admin-inline-form {
+    margin-top: 1rem;
+}
+
+.admin-message {
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+}
+
+.admin-message p {
+    color: var(--gray-600);
+    margin-top: 0.4rem;
+}
+
+.admin-message aside {
+    min-width: 220px;
+}
+
+.admin-message aside strong,
+.admin-message aside a,
+.admin-message aside small {
+    display: block;
+}
+
+/* =============================================
    ABOUT PAGE
    ============================================= */
 
@@ -2452,6 +2717,9 @@ footer {
     .tour-booking-card { position: static; }
     .booking-card { grid-template-columns: 150px 1fr; }
     .booking-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-user-booking { grid-template-columns: 1fr 110px 80px; }
+    .admin-user-booking .booking-status { justify-self: start; }
 }
 
 @media (max-width: 768px) {
@@ -2469,7 +2737,17 @@ footer {
         flex-direction: column;
     }
     .profile-stats,
+    .admin-stats,
+    .admin-user-stats,
     .booking-card {
+        grid-template-columns: 1fr;
+    }
+    .admin-panel-heading,
+    .admin-user-head,
+    .admin-message {
+        flex-direction: column;
+    }
+    .admin-user-booking {
         grid-template-columns: 1fr;
     }
     .booking-card img {

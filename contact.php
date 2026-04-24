@@ -1,6 +1,40 @@
 <?php
+require_once __DIR__ . '/includes/db.php';
+
 $pageTitle   = 'Contact';
 $currentPage = 'contact';
+$contactSuccess = '';
+$contactError = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $subject = trim($_POST['subject'] ?? '');
+    $message = trim($_POST['message'] ?? '');
+
+    if ($name === '' || $email === '' || $subject === '' || $message === '') {
+        $contactError = 'Completeaza toate campurile formularului.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $contactError = 'Adresa de email nu este valida.';
+    } elseif (mb_strlen($message) < 10) {
+        $contactError = 'Mesajul trebuie sa contina cel putin 10 caractere.';
+    } else {
+        $stmt = $pdo->prepare(
+            'INSERT INTO contacts (name, email, subject, message)
+             VALUES (:name, :email, :subject, :message)'
+        );
+        $stmt->execute([
+            'name' => mb_substr($name, 0, 100),
+            'email' => mb_substr($email, 0, 150),
+            'subject' => mb_substr($subject, 0, 200),
+            'message' => $message,
+        ]);
+
+        header('Location: contact.php?sent=1');
+        exit;
+    }
+}
+
 include 'includes/header.php';
 ?>
 
@@ -51,7 +85,16 @@ include 'includes/header.php';
                     </div>
                 </div>
             </div>
-            <form class="contact-form" id="contact-form" action="#" method="POST" novalidate>
+<?php if (($_GET['sent'] ?? '') === '1'): ?>
+            <div class="form-alert form-alert-success">
+                <p>Mesajul a fost salvat si apare in admin la Mesaje.</p>
+            </div>
+<?php elseif ($contactError): ?>
+            <div class="form-alert form-alert-error">
+                <p><?php echo htmlspecialchars($contactError); ?></p>
+            </div>
+<?php endif; ?>
+            <form class="contact-form" id="contact-form" action="contact.php" method="POST" novalidate>
                 <span class="section-badge" data-i18n="contact.formBadge">Mesaj direct</span>
                 <h2 data-i18n="contact.formTitle">Trimite un mesaj</h2>
                 <div class="form-group">
